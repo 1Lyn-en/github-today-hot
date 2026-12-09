@@ -17,6 +17,13 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from freshness import collection_time, render_freshness
+from ui import icon, render_filters
+from taxonomy import classify_project
+
+LANGUAGE_COLORS = {"Python": "#3572a5", "JavaScript": "#b59c16", "TypeScript": "#3178c6",
+                   "Go": "#007d9c", "Rust": "#a65234", "Java": "#b07219",
+                   "C++": "#a34f78", "C": "#555555", "HTML": "#c64828",
+                   "Shell": "#638e2f", "Jupyter Notebook": "#bd6b16"}
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "source_editions"
@@ -71,8 +78,8 @@ def trim_project(p: dict) -> dict:
         "introduction": p.get("introduction", ""),
         "whyToday": p.get("whyToday", ""),
         "audience": p.get("audience", ""),
-        "tags": p.get("editorialTags", [])[:2],
-        # 保留完整 topics 供趋势页分类，展示标签仍只取前两个
+        "tags": p.get("editorialTags", []),
+        # 完整主题与编辑标签供共享用途分类，卡片仅展示一个主分类
         "topics": p.get("topics", p.get("editorialTags", [])),
         "stars": p.get("stars"),
         "recentGrowth": p.get("recentGrowth"),
@@ -119,6 +126,17 @@ def render_note(ed: dict) -> str:
     return "".join(blocks)
 
 
+def render_data_details(ed: dict, archived: bool = False) -> str:
+    age = ed.get("ageDays")
+    old_notice = '<p class="stale">非当日数据</p>' if isinstance(age, int) and age > 14 else ""
+    return (
+        '<details class="data-details"><summary>数据说明'
+        '<span class="data-alert"> · 数据待更新</span></summary>'
+        f'{render_freshness(ed, archived=archived, now=BUILD_DAY)}{render_note(ed)}{old_notice}'
+        '</details>'
+    )
+
+
 def render_card(p: dict, index: int) -> str:
     growth = p["recentGrowth"]
     growth_li = (
@@ -127,7 +145,8 @@ def render_card(p: dict, index: int) -> str:
         if isinstance(growth, int) and growth > 0 else ""
     )
     initial = esc(p["owner"][0].upper()) if p["owner"] else "?"
-    tags = "".join(f"<span>{esc(t)}</span>" for t in p["tags"])
+    category = classify_project(p)
+    tags = f"<span>{esc(category)}</span>"
     # 双语：中文译文为主，英文原文保留为副行；无译文时只展示一行，避免重复
     if p["descriptionZh"] and p["descriptionEn"]:
         summary_html = (
@@ -136,12 +155,10 @@ def render_card(p: dict, index: int) -> str:
         )
     else:
         summary_html = f'<p class="line">{esc(p["plainSummary"])}</p>'
-    # 长文不占版面：介绍与入选理由收进 hover 提示，筛选关键词仍包含它们
+    # 长介绍与入选理由保留为提示，分类仅依据主题与明确用途描述。
     long_text = "；".join(x for x in (p["introduction"], p["whyToday"]) if x)
-    keywords = " ".join(x for x in (p["name"], p["plainSummary"], p["language"], p["audience"],
-                                    *p["tags"], p["introduction"], p["whyToday"]) if x).lower()
     return f"""
-<article class="card glass-card" data-keywords="{esc(keywords)}" title="{esc(long_text)}">
+<article class="card glass-card" data-category="{esc(category)}" title="{esc(long_text)}">
   <header>
     <span class="rank">{index:02d}</span>
     <span class="avatar-wrap">
@@ -154,8 +171,8 @@ def render_card(p: dict, index: int) -> str:
   {summary_html}
   <footer>
     <ul class="meta">
-      <li>{esc(p['language'])}</li>
-      <li>★ {compact_number(p['stars'])}</li>
+      <li><i class="language-dot" style="--language-color:{LANGUAGE_COLORS.get(p['language'], '#5f6c7b')}" aria-hidden="true"></i>{esc(p['language'])}</li>
+      <li title="GitHub 星标：{esc(p['stars'])}" aria-label="{esc(p['stars'])} 个星标">{icon('star')} {compact_number(p['stars'])}</li>
       {growth_li}
     </ul>
     <p class="sub"><span class="tags">{tags}</span></p>
@@ -163,30 +180,7 @@ def render_card(p: dict, index: int) -> str:
 </article>"""
 
 
-DONUT_COLORS = ["#b8442b", "#d98266", "#e3b378", "#8fa98c", "#7d94b5", "#a98fb0", "#c9a06b", "#95a58c"]
-
-
-def classify_project(p: dict) -> str:
-    """按 topics/名称/描述关键词把项目归入固定类型，规则顺序即优先级。"""
-    tokens = set(re.findall(r"[a-z0-9]+", " ".join(
-        [p.get("name", ""), p.get("language", ""), " ".join(p.get("tags", [])),
-         " ".join(p.get("topics", [])),
-         p.get("descriptionEn", ""), p.get("plainSummary", "")]
-    ).lower()))
-    if tokens & {"crawler", "crawl", "scraping", "scrape", "etl"}:
-        return "数据与采集"
-    if tokens & {"clash", "proxy", "vpn", "network", "infra", "devops", "kubernetes", "docker"}:
-        return "网络与基础设施"
-    ai_tokens = {"ai", "agent", "agents", "agentic", "llm", "gpt", "claude", "chatgpt", "copilot",
-                 "rag", "ollama", "deepseek", "gemma", "qwen", "glm", "kimi", "prompt", "prompts", "model"}
-    ai_hits = tokens & ai_tokens
-    # 纯 skills 仓库（只有 agents 一个弱信号且带 skills）归入开发者工具
-    if ai_hits and not (ai_hits <= {"agents"} and "skills" in tokens):
-        if not (tokens & {"museum", "exhibit"}):
-            return "AI 与智能体"
-    if tokens & {"skills", "coding", "cli", "framework", "sdlc", "ide", "sdk", "developer", "engineer", "reverse"}:
-        return "开发者工具"
-    return "其他"
+DONUT_COLORS = ["#4176e6", "#4d6bfe", "#8eacff", "#3a65c2", "#6798b8", "#9c9ee4", "#b2c9f4", "#a8b7cf"]
 
 
 def render_bars(rows: list[tuple[str, int, str]], unit: str = "") -> str:
@@ -274,7 +268,7 @@ def render_trends(editions: list[dict], all_dates: list[str]) -> str:
         avg = round(sum(
             p["stars"] for p in ed["projects"] if isinstance(p["stars"], int)
         ) / max(len(ed["projects"]), 1))
-        edition_rows.append((f'{ed["date"]}（第 {ed["issue"]} 期）', avg, ""))
+        edition_rows.append((ed["date"], avg, ""))
     growth_html = (
         f'<section class="panel glass-card"><h2>周期增长榜</h2>{render_bars(growth_rows)}</section>'
         if growth_rows else ""
@@ -299,11 +293,11 @@ def render_trends(editions: list[dict], all_dates: list[str]) -> str:
 <main class="page">
   {render_nav(depth, all_dates, None, True)}
   <header class="hero">
-    <p class="hero-meta"><small>数据截至 {esc(latest['date'])} · 第 {latest['issue']} 期</small></p>
+    <p class="hero-meta"><small>截至 {esc(latest['date'])}</small></p>
     <h1>热点趋势</h1>
+    {'<span class="stale">演示内容</span>' if latest['mode'] == 'demo' else ''}
   </header>
 
-  {render_freshness(latest, now=BUILD_DAY)}
   <section class="kpi-row">{kpi_html}</section>
 
   <div class="trends-grid">
@@ -327,7 +321,7 @@ def render_trends(editions: list[dict], all_dates: list[str]) -> str:
   </div>
 
   <footer class="footer">
-    全部图表由构建期数据生成，无前端图表库、无额外请求 · GitHub 今日热点
+    {render_data_details(latest)}
   </footer>
 </main>
 <script src="assets/freshness.js" defer></script>
@@ -336,14 +330,17 @@ def render_trends(editions: list[dict], all_dates: list[str]) -> str:
 
 
 def render_nav(depth: str, all_dates: list[str], active_date: str | None, trends_active: bool) -> str:
+    home_active = not depth and not trends_active
     nav_items = []
     for d in sorted(all_dates, reverse=True):
-        cls = ' class="active"' if d == active_date else ""
-        nav_items.append(f'<li><a{cls} href="{depth}archive/{d}.html">{d[5:]}</a></li>')
-    trends_cls = ' class="active"' if trends_active else ""
-    return f"""  <nav class="glass-panel topnav">
-    <a class="brand" href="{depth}index.html">GitHub 今日热点 <em>TRENDING</em></a>
+        cls = ' class="active" aria-current="page"' if d == active_date and not home_active else ""
+        nav_items.append(f'<li><a{cls} href="{depth}archive/{d}.html" aria-label="归档 {d}">{d[5:]}</a></li>')
+    trends_cls = ' class="active" aria-current="page"' if trends_active else ""
+    home_cls = ' class="active" aria-current="page"' if home_active else ""
+    return f"""  <nav class="glass-panel topnav" aria-label="刊物导航">
+    <a class="brand" href="{depth}index.html">{icon('book-open')} GitHub 今日热点</a>
     <ul>
+      <li><a{home_cls} href="{depth}index.html">最新一期</a></li>
       <li><a{trends_cls} href="{depth}trends.html">趋势</a></li>
       {''.join(nav_items)}
     </ul>
@@ -352,18 +349,11 @@ def render_nav(depth: str, all_dates: list[str], active_date: str | None, trends
 
 def render_page(ed: dict, all_dates: list[str], is_home: bool) -> str:
     depth = "" if is_home else "../"
-    age = ed["ageDays"]
-    stale = isinstance(age, int) and age > 14
-    stats = ed["pipelineStats"]
-    detail_parts = []
-    if isinstance(age, int):
-        detail_parts.append(f"发布于 {age} 天前")
-    if stats:
-        detail_parts.append(
-            f'{stats.get("rawCandidateCount", "—")} 个候选 → 入选 {stats.get("selectedCount", len(ed["projects"]))} 项'
-        )
-    meta_title = esc("；".join(detail_parts))
-    stale_badge = '<span class="stale">非当日数据</span>' if stale else ""
+    archive_meta = (
+        f'<p class="hero-meta"><small>{esc(ed["date"])}</small><span>历史归档</span></p>'
+        if not is_home else ""
+    )
+    demo_badge = '<span class="stale">演示内容</span>' if ed["mode"] == "demo" else ""
     cards = "".join(render_card(p, i) for i, p in enumerate(ed["projects"], 1))
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -387,23 +377,18 @@ def render_page(ed: dict, all_dates: list[str], is_home: bool) -> str:
 {render_nav(depth, all_dates, ed["date"], False)}
 
   <header class="hero">
-    <p class="hero-meta" title="{meta_title}"><small>第 {ed['issue']} 期 · {esc(ed['date'])}</small>{stale_badge}</p>
+    {archive_meta}
     <h1>{esc(ed['title'])}</h1>
+    {demo_badge}
   </header>
 
-  {render_freshness(ed, archived=ed['date'] != max(all_dates), now=BUILD_DAY)}
-  {render_note(ed)}
+  {render_filters(ed['projects'])}
 
-  <form class="toolbar glass-panel" onsubmit="return false">
-    <input id="filter" class="glass-input" type="search" placeholder="筛选项目名、语言或标签" aria-label="筛选项目">
-    <small id="count">{len(ed['projects'])} 个项目</small>
-  </form>
-
-  <section class="grid" id="grid">{cards}</section>
-  <p id="empty" class="empty" hidden>没有匹配的项目，换个关键词试试。</p>
+  <section class="grid" id="grid" aria-label="本期项目">{cards}</section>
+  <p id="empty" class="empty" hidden>暂无项目</p>
 
   <footer class="footer">
-    事实字段来自 GitHub 官方 Search / Trending 数据 · GitHub 今日热点 · 基于 MVP.css（MIT）的零框架静态构建
+    {render_data_details(ed, archived=ed['date'] != max(all_dates))}
   </footer>
 </main>
 <script src="{depth}assets/freshness.js" defer></script>
@@ -438,6 +423,7 @@ def main() -> None:
 
     shutil.copy(ROOT / "assets" / "vendor" / "mvp.css", DIST / "assets" / "vendor" / "mvp.css")
     shutil.copy(ROOT / "assets" / "vendor" / "glass-ui.css", DIST / "assets" / "vendor" / "glass-ui.css")
+    shutil.copy(ROOT / "assets" / "vendor" / "feather-LICENSE", DIST / "assets" / "vendor" / "feather-LICENSE")
     shutil.copy(ROOT / "assets" / "style.css", DIST / "assets" / "style.css")
     shutil.copy(ROOT / "assets" / "freshness.js", DIST / "assets" / "freshness.js")
     shutil.copy(ROOT / "assets" / "app.js", DIST / "assets" / "app.js")

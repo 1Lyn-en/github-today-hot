@@ -12,8 +12,11 @@ source_editions/             按日期分片的刊物 JSON，由 collect.py 生�
 assets/vendor/mvp.css        复用的 classless 排版框架 MVP.css v1.18（MIT，本地 vendor，零外部请求）
 assets/vendor/glass-ui.css   复用的玻璃拟态表面配方，改编自 8-321/glass-ui-generator（README 声明 MIT）
 assets/vendor/LICENSE        MVP.css 的 MIT 许可原文（Copyright (c) 2025 Andy Brewer）
-assets/style.css             主题层：暖色玻璃主题 + 衬线字体 + 趋势页图表样式
-assets/app.js                唯一脚本：卡片关键词筛选（0.7KB）
+assets/style.css             主题层：DeepSeek 浅色首页参考 + 蓝白网格 + 分类胶囊 + 系统无衬线
+assets/app.js                单选分类、计数、全部恢复（不重排）
+ui.py                        小组件：本地 Feather 图标、当期分类按钮
+taxonomy.py                  首页/归档/趋势共享的保守用途分类
+assets/vendor/feather-LICENSE Feather v4.29.2 MIT 许可（构建时一并复制）
 build.py                     构建脚本：裁剪字段、双语卡片、趋势页（纯 SVG/CSS 图表）静态多页渲染
 dist/                        构建产物（部署目录，含 index.html、archive/、trends.html）
 ```
@@ -49,25 +52,26 @@ python3 build.py   # 构建到 dist/
 
 ## 双语卡片
 
-- 卡片以**中文译文为主行**（衬线字体，最多两行），**英文原文为副行**（小号弱化，保留专业名词原貌），消除语言障碍又不丢原始信息。
+- 卡片以**中文译文为主行**（系统无衬线，最多两行），**英文原文为副行**（小号弱化，保留专业名词原貌），消除语言障碍又不丢原始信息。
 - 译文存 `descriptionZh`、原文存 `description`；无译文时只渲染一行，不会重复展示。
-- 关键词筛选同时匹配中英文、标签与语言。
+- 首页与归档改为用途分类单选，默认全部，仅生成当期存在的分类；取消关键词搜索与语言下拉。
 
 ## 热点趋势页（trends.html）
 
 零图表库，全部用构建期数据 + 纯 SVG/CSS 生成，无前端计算、无额外请求：
 
 - **KPI 概览**：入选项目数、合计星标、编程语言数、项目类型数。
-- **项目类型分类**：基于完整 topics + 名称 + 描述的关键词规则，归入 AI 与智能体、数据与采集、网络与基础设施、开发者工具、其他五类，横向条形图展示占比。
+- **项目用途分类**：与首页共享 `taxonomy.py`，依据完整 topics/editorialTags 和明确用途描述，特定用途优先于 AI 标签；不根据名称、语言或泛化 AI/agent 字样推断。六类上限为 AI 与智能体、开发工具、设计创作、游戏与多媒体、数据与网络、其他，无项目不显示。分类是展示启发式，不是 GitHub 官方分类。
 - **编程语言分布**：纯 SVG 环形图（`stroke-dasharray` 拼接）+ 图例。
 - **星标 Top 10 / 周期增长榜**：横向条形排行，项目名可直达仓库；增长榜在无快照差异时自动隐藏。
 - **各期平均星标**：随刊物积累自动变长，单期也能正常渲染。
 
 ## 排版减法与字体
 
-- 卡片默认只露三层信息：仓库名、一句话摘要、事实元信息（语言/星标/增长）+ 最多两个标签；项目长介绍与入选理由不删数据，收进卡片 `title` 悬浮提示，并仍参与关键词筛选。
-- 刊头只留「期号 · 日期」与「非当日数据」徽标；发布天数、候选漏斗等细节收进元信息 `title`；刊物长摘要仅保留在 `<meta name="description">`。
-- 字体全部走系统栈、零网络加载：标题与一句话摘要用衬线（Georgia + 宋体/Songti SC/Noto Serif SC 族），UI 与数字用无衬线，形成编辑感对比；数字统一 `tabular-nums`。
+- 卡片展示仓库名、双语摘要、语言/星标/真实增长和一个主分类；长介绍与入选理由保留在 `title`，不增加细碎标签。
+- 首页只展示标题、筛选与项目；移除品牌装饰词、首页期号日期和技术页脚。归档保留日期与历史提示，演示始终有明确标签。采集时间、来源降级和非当日说明保存在底部默认折叠的原生“数据说明”中，可键盘展开；过期／未知时入口显示“数据待更新”，正常状态不重复占据首屏。
+- 字体全部走系统中文无衬线栈、零网络加载；数字统一 `tabular-nums`。桌面三列、平板两列、手机单列，保留每期 15 项及原始排序，不将第一名包装为人工精选。
+- 标题下只有一排低调分类胶囊和 `aria-live` 计数。每项目一个主分类；按钮 `aria-pressed` 单选，只修改 `hidden`，不改变 DOM/原始热度顺序，点击全部恢复；无 JS 时按钮禁用、全部项目可读。
 
 ## 复用的 GitHub 成熟模板
 
@@ -83,18 +87,22 @@ python3 build.py   # 构建到 dist/
 
 复用方式：HTML 改为 `nav/header/article/h2/p/aside` 语义标签后自动承接 MVP 排版基线，自定义 CSS 仅覆盖 CSS 变量（配色、行高、版心宽度、字体栈）并补充榜单专属布局，未修改框架源码。
 
-## 复用的玻璃拟态模板
+## 当前视觉参考：DeepSeek 浅色官网首页
 
-玻璃主题改编自 [8-321/glass-ui-generator](https://github.com/8-321/glass-ui-generator)（项目 README 明确声明页面与生成 CSS 均为 MIT）：
+当前改版以用户提供的《DeepSeek_Web设计分析_2026-12-09.md》为依据，借鉴 [DeepSeek 官网首页](https://www.deepseek.com/) 的浅色入口语言，**不是 DeepSeek 官方设计系统、官方站点或像素级复制**。附件已完整阅读；其中 `deepseek-design-evidence` 截图、计算样式和原始 CSS 目录未提供，本次未查看这些图片／文件，也未扩展官网调研。
 
-| 玻璃候选 | 形态 | 结论 |
-| --- | --- | --- |
-| **8-321/glass-ui-generator** | 单文件、无依赖，7 条玻璃工艺规则（无 border、blur 必配 saturate、sheen 55% 截止、不动画 backdrop-filter） | **采用其表面配方** |
-| illusionoftalha/glassmorphism | 纯 HTML/CSS 基础配方（rgba + blur + 白边），仓库无 LICENSE | 未复用，仅参考 |
-| themesberg/glass-ui | Next.js 工程 | 与零框架冲突，排除 |
-| teddys48/glassmorphism-landing-page | React + Vite + Tailwind | 与零框架冲突，排除 |
+实际映射到开源日报的规则：
 
-适配方式：取其 paper 浅色暖调主题并把强调色改为砖红；玻璃效果需要有色背景才成立，故用纯 CSS 渐变 + 4 个慢速漂浮光斑（只动画 transform，不动画 backdrop-filter）；导航改为 sticky 悬浮玻璃浮岛，卡片/筛选条/页脚均为玻璃表面。兼顾可读性：浅色玻璃配深色文字，并按视觉复查加深了次级文字灰度。
+- 品牌强调 `#4d6bfe`、选中／操作蓝 `#4176e6`、链接深蓝 `#3a65c2`、正文 `#1e232c`、标题 `#152443`、页面底色 `#f9f8f8`。上一版 Happy Hues 的米白／海军蓝／杏色不再主导主题。
+- 移除大玻璃搜索面板，仅保留分类和导航的 100px 胶囊；选中态使用蓝色 alpha .12 背景与 .30 描边。项目卡片 16px 圆角、细描边和轻阴影；200ms ease、鼠标专属 hover、focus-visible 和 reduced-motion 保持。
+- 轻量页头和中轴刊头。日报标题较长，使用桌面／平板／手机 36／32／26px 与较小字距，不照搬官网满屏 hero，保留卡片首屏密度。
+- 手机侧边距 24px；768／1024px 断点分别用于单／双／三列卡片，窄屏控件重排。所有日期、排名、15 项和数据逻辑保持原样。
+- 蓝白光斑与低对比网格由本站 CSS 适配；渐变坐标、透明度、48px 网格不是附件实测值，不宣称精准还原官网背景。
+- 只参考浅色官网首页，不混入 Harness 深色、API 文档侧栏或聊天界面，不使用 DeepSeek 鲸鱼标志；字体继续系统中文无衬线，零网络字体。
+
+保留 [Feather Icons](https://feathericons.com/) / [官方 v4.29.2](https://github.com/feathericons/feather/tree/v4.29.2) 的 `star`、`book-open` 两个本地 SVG 路径（MIT），内联在 `ui.py`，许可原文随构建复制到 `assets/vendor/feather-LICENSE`。其来源是上一版用户指定的 [design-resources-for-developers](https://github.com/bradtraversy/design-resources-for-developers) 清单，本次未引入新图标包。
+
+历史 `glass-ui.css` 来自 [8-321/glass-ui-generator](https://github.com/8-321/glass-ui-generator)，保留 vendor 文件／类名以兼容原基线，当前全部视觉由 `style.css` 覆盖。MVP 源码未改，仍是 Python 生成的零框架静态页。
 
 ## 构建
 
@@ -110,13 +118,13 @@ python3 build.py
 | --- | --- | --- |
 | 框架 | Next.js App Router + RSC | 原生 HTML/CSS/JS，零依赖 |
 | 数据序列化 | HTML 内双份（RSC flight 占 59.5%） | 构建期单份渲染 |
-| 首屏 JS | gzip 156KB（8 个 chunk） | gzip 0.5KB（1 个文件） |
-| 首屏总传输 | gzip 约 236KB | 首屏入口 gzip 约 17KB（MVP 排版 + 玻璃配方 + 衬线系统字体） |
-| 降级/演示标识 | 命令与页面均不透出 | 琥珀/红色横幅强制展示 |
+| 首屏 JS | gzip 156KB（8 个 chunk） | 两个本地小脚本：新鲜度检查与项目筛选，无框架运行时 |
+| 首屏视觉 | 原应用页面 | 蓝白光感／低对比网格、居中刊头与用途分类胶囊 |
+| 降级/演示标识 | 命令与页面均不透出 | 文字和浅红／浅蓝状态条明确展示 |
 | 时效提示 | 无 | 刊头展示发布天数，超 14 天标记"非当日数据" |
 | 字段 | 22 个含内部评分信号 | 裁剪到 15 个展示字段 |
 
-说明：Aime 静态托管会在 HTML 注入平台 SDK 与 `data-aime-*` 追踪属性，部署后整页 gzip 约 35KB（平台行为，与站点代码无关）；部署到对象存储 + CDN 时传输体积即产物自身的约 17KB。
+说明：旧版本的传输体积与平台注入测量不代表本次产物，本次不沿用未重新测量的 gzip 数字。此工作副本无 remote；UI 改版仅本地提交，不会自动更新线上 Pages。
 
 ## 数据可信边界
 
@@ -143,4 +151,4 @@ python3 build.py
 - `python3 maintenance.py --days 90` 在成功采集后、构建前清理候选快照，保留含当天在内近 **90 个 UTC 日期**；只删除 `snapshots/YYYY-MM-DD.json` 中早于窗口的普通文件，忽略无效命名与符号链接。当前刊物 `source_editions/` **全部保留**，长期历史策略另定。
 - `/dist/` 加入 `.gitignore`，已有产物从 Git 索引移除；Actions 只暂存 `source_editions` 与 `snapshots`（含删除），构建后的 `dist/` 仍通过 Pages artifact 上传发布。拉取仓库后运行 `python3 build.py` 即可重新生成页面。
 - 以上保留策略只限制当前分支文件，**不会抹除旧 Git 提交中的快照或 dist**。未重写历史或强推；以后如果历史空间真的过大，再单独评估历史迁移方案。
-- 测试：`python3 -m unittest discover -s tests -v` 与 `node --test tests/freshness.test.js`；Node 仅用于 CI 测试，无 npm 依赖，也没有引入前端框架。
+- 测试：`python3 -m unittest discover -s tests -v` 与 `node --test tests/freshness.test.js tests/filter.test.js`；Node 仅用于 CI 测试，无 npm 依赖，也没有引入前端框架。覆盖分类生成/转义/单选/全部恢复/顺序不变/空页测试及模板真实性/相对路径；CI 同步运行。

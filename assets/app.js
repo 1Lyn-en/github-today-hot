@@ -1,20 +1,31 @@
-/* GitHub 今日热点唯一脚本：当前页卡片关键词筛选，约 0.5KB */
+/* 单一用途分类：仅切换 hidden，不移动卡片、不更改热度顺序。 */
 (function () {
-  var input = document.getElementById("filter");
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
-  var count = document.getElementById("count");
-  var empty = document.getElementById("empty");
-  if (!input || !cards.length) return;
-
-  input.addEventListener("input", function () {
-    var kw = input.value.trim().toLowerCase();
-    var shown = 0;
-    cards.forEach(function (card) {
-      var hit = !kw || card.getAttribute("data-keywords").indexOf(kw) !== -1;
-      card.hidden = !hit;
-      if (hit) shown++;
+  function init(doc) {
+    var bar = doc.getElementById("category-filters");
+    if (!bar) return;
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll("button[data-category]"));
+    var cards = Array.prototype.slice.call(doc.querySelectorAll(".card"));
+    var count = doc.getElementById("count");
+    var empty = doc.getElementById("empty");
+    function select(category) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var hit = !category || card.getAttribute("data-category") === category;
+        card.hidden = !hit;
+        if (hit) shown++;
+      });
+      buttons.forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.getAttribute("data-category") === category));
+      });
+      if (count) count.textContent = shown + " 个项目";
+      if (empty) empty.hidden = shown !== 0;
+    }
+    buttons.forEach(function (button) {
+      button.disabled = false;
+      button.addEventListener("click", function () { select(button.getAttribute("data-category") || ""); });
     });
-    count.textContent = shown + " 个项目";
-    empty.hidden = shown !== 0;
-  });
+    select("");
+  }
+  if (typeof module !== "undefined" && module.exports) module.exports = { init: init };
+  if (typeof document !== "undefined") init(document);
 })();

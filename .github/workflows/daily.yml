@@ -39,7 +39,7 @@ jobs:
       - name: 回归测试
         run: |
           python3 -m unittest discover -s tests -v
-          node --test tests/freshness.test.js
+          node --test tests/freshness.test.js tests/filter.test.js
 
       - name: 采集 + 程序截断 + 中文翻译
         env:
