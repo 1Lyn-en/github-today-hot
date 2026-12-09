@@ -1,0 +1,682 @@
+{
+  "date": "2026-12-08",
+  "issue": 1,
+  "title": "今日热点：15 个正在升温的开源项目",
+  "summary": "从 166 条 GitHub 候选中按星标增速与活跃度截断出 15 个项目；事实字段来自官方接口，未经过模型改写。",
+  "mode": "live",
+  "editorMode": "programmatic",
+  "notice": "自动化采集（GitHub Search + Trending），文案由程序模板生成，未调用模型。",
+  "publishedAt": "2026-12-08T09:29:40Z",
+  "sourceStatus": [
+    {
+      "source": "github-search",
+      "status": "ok",
+      "fetchedAt": "2026-12-08T09:29:40Z",
+      "message": "3/3 个查询成功，读取 150 条；匿名 Search 仅 10 次/分钟，建议配置 GITHUB_TOKEN",
+      "rawCount": 150,
+      "normalizedCount": 145,
+      "raw": [
+        {
+          "query": "created:>=2026-12-01 stars:>=5",
+          "status": 200,
+          "count": 50
+        },
+        {
+          "query": "pushed:>=2026-12-05 stars:>=100",
+          "status": 200,
+          "count": 50
+        },
+        {
+          "query": "created:>=2026-11-08 stars:>=50",
+          "status": 200,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "source": "github-trending",
+      "status": "ok",
+      "fetchedAt": "2026-12-08T09:29:40Z",
+      "message": "Trending daily 解析出 16 个仓库",
+      "rawCount": 16,
+      "normalizedCount": 16
+    },
+    {
+      "source": "llm-translate",
+      "status": "ok",
+      "fetchedAt": "2026-12-08T09:29:40Z",
+      "message": "15/15 条描述翻译成功（人工校对译文）"
+    }
+  ],
+  "metadata": {
+    "targetCount": 15,
+    "degraded": false
+  },
+  "pipelineStats": {
+    "rawCandidateCount": 166,
+    "normalizedCandidateCount": 161,
+    "dedupedCandidateCount": 145,
+    "eligibleCandidateCount": 145,
+    "selectedCount": 15
+  },
+  "projects": [
+    {
+      "name": "morluto/rea",
+      "githubUrl": "https://github.com/morluto/rea",
+      "canonicalUrl": "https://github.com/morluto/rea",
+      "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+      "stars": 493009,
+      "forks": 118856,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "android",
+        "claude-code",
+        "cli"
+      ],
+      "createdAt": "2026-04-14T00:51:32Z",
+      "updatedAt": "2026-12-08T09:28:10Z",
+      "pushedAt": "2026-12-08T09:29:09Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 2071 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "agent-skills",
+        "ai"
+      ],
+      "descriptionZh": "逆向工程一切，重新构想一切：从 App 行为到原生二进制，万物皆可 RE"
+    },
+    {
+      "name": "openclaw/openclaw",
+      "githubUrl": "https://github.com/openclaw/openclaw",
+      "canonicalUrl": "https://github.com/openclaw/openclaw",
+      "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
+      "stars": 395844,
+      "forks": 83116,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "assistant",
+        "crustacean",
+        "molty",
+        "openclaw"
+      ],
+      "createdAt": "2025-11-24T10:16:47Z",
+      "updatedAt": "2026-12-08T09:26:58Z",
+      "pushedAt": "2026-12-08T09:29:40Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 1047 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "ai",
+        "assistant"
+      ],
+      "descriptionZh": "真正能动手干活的 AI，任意系统、任意平台，龙虾之道 🦞"
+    },
+    {
+      "name": "mattpocock/skills",
+      "githubUrl": "https://github.com/mattpocock/skills",
+      "canonicalUrl": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "stars": 342409,
+      "forks": 29080,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "Shell",
+      "topics": [],
+      "createdAt": "2026-02-03T11:15:53Z",
+      "updatedAt": "2026-12-08T09:28:47Z",
+      "pushedAt": "2026-12-08T09:20:06Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 1115 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [],
+      "descriptionZh": "写给真实工程师的技能集，直接来自作者的 .agents 目录"
+    },
+    {
+      "name": "obra/superpowers",
+      "githubUrl": "https://github.com/obra/superpowers",
+      "canonicalUrl": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "stars": 334676,
+      "forks": 29901,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "Shell",
+      "topics": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc"
+      ],
+      "createdAt": "2025-10-09T19:45:18Z",
+      "updatedAt": "2026-12-08T09:27:37Z",
+      "pushedAt": "2026-12-08T04:44:40Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 789 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "ai",
+        "brainstorming"
+      ],
+      "descriptionZh": "一套真正可用的智能体技能框架与软件开发方法论"
+    },
+    {
+      "name": "affaan-m/ECC",
+      "githubUrl": "https://github.com/affaan-m/ECC",
+      "canonicalUrl": "https://github.com/affaan-m/ECC",
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "stars": 318867,
+      "forks": 46695,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "JavaScript",
+      "topics": [
+        "ai-agents",
+        "anthropic",
+        "claude",
+        "claude-code",
+        "developer-tools"
+      ],
+      "createdAt": "2026-01-18T00:51:51Z",
+      "updatedAt": "2026-12-08T09:29:30Z",
+      "pushedAt": "2026-12-07T20:54:38Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 984 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "ai-agents",
+        "anthropic"
+      ],
+      "descriptionZh": "智能体外壳性能优化系统：为 Claude Code、Codex、Opencode、Cursor 等提供技能、记忆、安全与研究优先的开发模式"
+    },
+    {
+      "name": "NousResearch/hermes-agent",
+      "githubUrl": "https://github.com/NousResearch/hermes-agent",
+      "canonicalUrl": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "stars": 269130,
+      "forks": 61398,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt"
+      ],
+      "createdAt": "2025-07-22T22:22:28Z",
+      "updatedAt": "2026-12-08T09:19:58Z",
+      "pushedAt": "2026-12-08T09:27:54Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 535 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "ai",
+        "ai-agent"
+      ],
+      "descriptionZh": "与你一起成长的 AI 智能体"
+    },
+    {
+      "name": "anomalyco/opencode",
+      "githubUrl": "https://github.com/anomalyco/opencode",
+      "canonicalUrl": "https://github.com/anomalyco/opencode",
+      "description": "The open source coding agent.",
+      "stars": 231736,
+      "forks": 31697,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "TypeScript",
+      "topics": [],
+      "createdAt": "2025-04-30T20:08:00Z",
+      "updatedAt": "2026-12-08T09:29:01Z",
+      "pushedAt": "2026-12-08T09:18:25Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 395 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [],
+      "descriptionZh": "开源的编程智能体"
+    },
+    {
+      "name": "firecrawl/firecrawl",
+      "githubUrl": "https://github.com/firecrawl/firecrawl",
+      "canonicalUrl": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "stars": 218149,
+      "forks": 11555,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search"
+      ],
+      "createdAt": "2024-04-15T21:02:29Z",
+      "updatedAt": "2026-12-08T09:29:12Z",
+      "pushedAt": "2026-12-08T06:41:34Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 226 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "ai",
+        "ai-agents"
+      ],
+      "descriptionZh": "让智能体更聪明的知识基础设施：把智能体连接到整个网页，以及收录万物的 Alexandria 知识库"
+    },
+    {
+      "name": "ultraworkers/claw-code",
+      "githubUrl": "https://github.com/ultraworkers/claw-code",
+      "canonicalUrl": "https://github.com/ultraworkers/claw-code",
+      "description": "An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.",
+      "stars": 194638,
+      "forks": 106812,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "Rust",
+      "topics": [],
+      "createdAt": "2026-03-31T08:58:08Z",
+      "updatedAt": "2026-12-08T08:41:49Z",
+      "pushedAt": "2026-12-07T10:01:40Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 772 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [],
+      "descriptionZh": "由智能体管理的博物馆展品，用 Rust 与 Gajae-Code/LazyCodex 构建，全程无人工干预开发与维护"
+    },
+    {
+      "name": "ollama/ollama",
+      "githubUrl": "https://github.com/ollama/ollama",
+      "canonicalUrl": "https://github.com/ollama/ollama",
+      "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+      "stars": 189565,
+      "forks": 19467,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "Go",
+      "topics": [
+        "deepseek",
+        "gemma",
+        "glm",
+        "go",
+        "golang"
+      ],
+      "createdAt": "2023-06-26T19:39:32Z",
+      "updatedAt": "2026-12-08T09:27:25Z",
+      "pushedAt": "2026-12-08T04:56:14Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 150 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "deepseek",
+        "gemma"
+      ],
+      "descriptionZh": "一键跑起 Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 等各类模型"
+    },
+    {
+      "name": "Significant-Gravitas/AutoGPT",
+      "githubUrl": "https://github.com/Significant-Gravitas/AutoGPT",
+      "canonicalUrl": "https://github.com/Significant-Gravitas/AutoGPT",
+      "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "stars": 188353,
+      "forks": 45811,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "Python",
+      "topics": [
+        "agentic-ai",
+        "agentic-workflow",
+        "agents",
+        "ai",
+        "ai-agent-builder"
+      ],
+      "createdAt": "2023-03-16T09:21:07Z",
+      "updatedAt": "2026-12-08T08:59:58Z",
+      "pushedAt": "2026-12-08T09:23:16Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 138 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "agentic-ai",
+        "agentic-workflow"
+      ],
+      "descriptionZh": "为你组建一支 AI 专家团队，覆盖研究、内容、销售与运营；可用托管平台，也可用自有基础设施私有化部署"
+    },
+    {
+      "name": "f/prompts.chat",
+      "githubUrl": "https://github.com/f/prompts.chat",
+      "canonicalUrl": "https://github.com/f/prompts.chat",
+      "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "stars": 179470,
+      "forks": 22807,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "MDX",
+      "topics": [
+        "ai",
+        "artificial-intelligence",
+        "awesome-list",
+        "chatgpt",
+        "chatgpt-prompts"
+      ],
+      "createdAt": "2022-12-05T13:54:13Z",
+      "updatedAt": "2026-12-08T09:13:26Z",
+      "pushedAt": "2026-12-08T07:19:57Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 123 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "ai",
+        "artificial-intelligence"
+      ],
+      "descriptionZh": "前身是 Awesome ChatGPT Prompts：分享、发现和收藏社区提示词，免费开源，可在组织内私有化部署"
+    },
+    {
+      "name": "stablyai/orca",
+      "githubUrl": "https://github.com/stablyai/orca",
+      "canonicalUrl": "https://github.com/stablyai/orca",
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "stars": 164934,
+      "forks": 10589,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "TypeScript",
+      "topics": [
+        "agent-ide",
+        "ai-agents",
+        "automation",
+        "bot",
+        "claude-code"
+      ],
+      "createdAt": "2026-03-17T03:28:57Z",
+      "updatedAt": "2026-12-08T09:29:18Z",
+      "pushedAt": "2026-12-08T09:28:48Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 620 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "agent-ide",
+        "ai-agents"
+      ],
+      "descriptionZh": "用你自己的订阅（如 Claude Code、Grok、Codex）运行一整支机器人舰队，支持桌面、移动端与远程运行时"
+    },
+    {
+      "name": "clash-verge-rev/clash-verge-rev",
+      "githubUrl": "https://github.com/clash-verge-rev/clash-verge-rev",
+      "canonicalUrl": "https://github.com/clash-verge-rev/clash-verge-rev",
+      "description": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
+      "stars": 163137,
+      "forks": 11727,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "TypeScript",
+      "topics": [
+        "clash",
+        "clash-meta",
+        "clash-verge",
+        "linux",
+        "mac"
+      ],
+      "createdAt": "2023-11-21T18:24:03Z",
+      "updatedAt": "2026-12-08T09:25:19Z",
+      "pushedAt": "2026-12-08T02:33:58Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 147 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "clash",
+        "clash-meta"
+      ],
+      "descriptionZh": "基于 Tauri 的现代 GUI 客户端，支持 Windows、macOS 与 Linux，打造量身定制的代理体验"
+    },
+    {
+      "name": "langgenius/dify",
+      "githubUrl": "https://github.com/langgenius/dify",
+      "canonicalUrl": "https://github.com/langgenius/dify",
+      "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+      "stars": 162626,
+      "forks": 25708,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "Python",
+      "topics": [
+        "agent",
+        "agentic-ai",
+        "agentic-framework",
+        "agentic-workflow",
+        "ai"
+      ],
+      "createdAt": "2023-04-12T07:40:24Z",
+      "updatedAt": "2026-12-08T09:28:17Z",
+      "pushedAt": "2026-12-08T09:11:32Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 65,
+        "signals": [
+          "新仓约 122 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "agent",
+        "agentic-ai"
+      ],
+      "descriptionZh": "在一个协作工作区中构建智能体工作流与 RAG 管道，模型与工具生态丰富；支持云端、VPC 与私有化部署，从原型直达生产"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+name: 每日出刊
+
+# 采集 → 截断 → 构建 → 回写快照 → 部署，全程零框架、零第三方依赖
+on:
+  schedule:
+    - cron: "15 2 * * *" # 每天 10:15（北京时间）；GitHub 定时任务可能延迟数分钟
+  workflow_dispatch:
+    inputs:
+      target_count:
+        description: 截断后入选项目数
+        required: false
+        default: "15"
+
+# Pages 部署 + 回写刊物/快照都需要写权限
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Python（仅标准库，不安装依赖）
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 回归测试
+        run: python3 -m unittest discover -s tests -v
+
+      - name: 采集 + 程序截断 + 中文翻译
+        env:
+          # Actions 自带 GITHUB_TOKEN：Search 提额到 30 次/分钟、core API 5000 次/小时
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_COUNT: ${{ inputs.target_count || '15' }}
+          # 手动触发必须重新采集，否则当天已出刊时更改入选数不会生效
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          # 翻译可选：在仓库 Settings → Secrets 配置任一 OpenAI 兼容网关；
+          # 不配置则自动跳过翻译，页面只展示英文原文
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 collect.py
+
+      - name: 构建静态站（含热点趋势页）
+        run: python3 build.py
+
+      - name: 回写当日刊物与星标快照
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source_editions snapshots dist
+          if git diff --cached --quiet; then
+            echo "今日无变更，跳过提交"
+          else
+            git commit -m "出刊 $(date -u +%F)"
+            git push
+          fi
+
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上传静态产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: 部署到 GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
