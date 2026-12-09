@@ -319,6 +319,8 @@ def main() -> int:
 
     search_items, search_status, search_head = collect_search(now)
     trending_names, trending_status = collect_trending(now)
+    # 明确记录采集阶段完成时间，不用构建或部署时间冒充数据更新时间。
+    collected_at = iso_z(utc_now())
 
     raw_count = search_head.get("rawCount", 0) + trending_status.get("rawCount", 0)
     for item in search_items:
@@ -370,6 +372,7 @@ def main() -> int:
         "mode": "live",
         "editorMode": "programmatic",
         "notice": "自动化采集（GitHub Search + Trending）；中文描述为机器翻译，星标、语言等事实字段未经模型改写。",
+        "collectedAt": collected_at,
         "publishedAt": iso_z(now),
         "sourceStatus": search_status + [trending_status, translate_status],
         "metadata": {"targetCount": TARGET_COUNT, "degraded": degraded},

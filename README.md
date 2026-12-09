@@ -127,10 +127,20 @@ python3 build.py
 
 ## 自动更新的真实启用状态与部署目标（2026-12-09 核查）
 
-- 本地项目当前没有 Git remote。workflow 文件存在不代表 GitHub 已执行；必须先把整个项目放入明确的 GitHub 仓库默认分支，并启用 Actions。
+- 仓库已接通 https://github.com/1Lyn-en/github-today-hot ，默认分支 main；Actions 和 Pages 已实跑成功。
 - `daily.yml` 只部署到 **GitHub Pages**，不会更新 `88bb300f9e2c.aime-site.bytedance.net`。Aime 地址是单独上传的静态快照；本次补跑后已手动重部署。
 - 启用 Pages 后以 workflow 输出的 `page_url` 为持续更新网址。不要把 Aime 预览地址当作 Pages 地址。
 - GitHub 的 cron 是 UTC，`15 2 * * *` 对应北京时间 10:15，不是精确到秒的服务承诺；schedule 只从默认分支运行，还需检查仓库 Actions 是否启用、Pages Source 是否为 GitHub Actions、分支保护是否允许回写。
 - 手动 `workflow_dispatch` 现已传 `FORCE=1`，同日修改入选数可重新采集。空采集结果返回非零并保留已有刊物/快照。
 - 原文完全一致时复用历史中文译文；新增/变化描述仍需配置翻译 Secrets。缺失配置会记录降级，不会把旧译文套到新原文。
 - 回归测试：`python3 -m unittest discover -s tests -v`。
+
+## 新鲜度提示与数据保留（2026-12-09）
+
+- **首页与趋势页**显示“最近成功采集时间”，使用刊物的 `collectedAt`，按北京时间（UTC+8）呈现。旧刊回退到成功 GitHub 来源的 `fetchedAt`，再回退 `publishedAt`；绝不以重新构建/部署时间刷新采集时间。
+- 浏览器每分钟及页面重新获得焦点时检查一次，**超过 26 小时**显示“数据已过期，可能停更，请检查自动任务”。即使自动任务已经停止、旧 HTML 不再构建，提示仍会变为过期；不轮询接口，不额外调用模型。状态依赖设备时钟，时钟明显异常会显示提示。
+- 历史归档显示“本期成功采集时间 / 历史归档，非实时数据”，不把旧刊误报为当前站点停更。部分数据源/翻译失败仍由原有降级条单独显示；采集时间正常不等于数据来源全部正常。
+- `python3 maintenance.py --days 90` 在成功采集后、构建前清理候选快照，保留含当天在内近 **90 个 UTC 日期**；只删除 `snapshots/YYYY-MM-DD.json` 中早于窗口的普通文件，忽略无效命名与符号链接。当前刊物 `source_editions/` **全部保留**，长期历史策略另定。
+- `/dist/` 加入 `.gitignore`，已有产物从 Git 索引移除；Actions 只暂存 `source_editions` 与 `snapshots`（含删除），构建后的 `dist/` 仍通过 Pages artifact 上传发布。拉取仓库后运行 `python3 build.py` 即可重新生成页面。
+- 以上保留策略只限制当前分支文件，**不会抹除旧 Git 提交中的快照或 dist**。未重写历史或强推；以后如果历史空间真的过大，再单独评估历史迁移方案。
+- 测试：`python3 -m unittest discover -s tests -v` 与 `node --test tests/freshness.test.js`；Node 仅用于 CI 测试，无 npm 依赖，也没有引入前端框架。

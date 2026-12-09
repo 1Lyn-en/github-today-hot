@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
+from freshness import collection_time, render_freshness
+
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "source_editions"
 DIST = ROOT / "dist"
@@ -93,6 +95,7 @@ def trim_edition(e: dict) -> dict:
         "notice": e.get("notice", ""),
         "degraded": bool(e.get("metadata", {}).get("degraded")) or bool(degraded_sources),
         "degradedMessages": [s.get("message", "") for s in degraded_sources if s.get("message")],
+        "collectedAt": collection_time(e),
         "ageDays": age_days,
         "pipelineStats": e.get("pipelineStats", {}),
         "projects": [trim_project(p) for p in e.get("projects", [])],
@@ -300,6 +303,7 @@ def render_trends(editions: list[dict], all_dates: list[str]) -> str:
     <h1>热点趋势</h1>
   </header>
 
+  {render_freshness(latest, now=BUILD_DAY)}
   <section class="kpi-row">{kpi_html}</section>
 
   <div class="trends-grid">
@@ -326,6 +330,7 @@ def render_trends(editions: list[dict], all_dates: list[str]) -> str:
     全部图表由构建期数据生成，无前端图表库、无额外请求 · GitHub 今日热点
   </footer>
 </main>
+<script src="assets/freshness.js" defer></script>
 </body>
 </html>"""
 
@@ -386,6 +391,7 @@ def render_page(ed: dict, all_dates: list[str], is_home: bool) -> str:
     <h1>{esc(ed['title'])}</h1>
   </header>
 
+  {render_freshness(ed, archived=ed['date'] != max(all_dates), now=BUILD_DAY)}
   {render_note(ed)}
 
   <form class="toolbar glass-panel" onsubmit="return false">
@@ -400,6 +406,7 @@ def render_page(ed: dict, all_dates: list[str], is_home: bool) -> str:
     事实字段来自 GitHub 官方 Search / Trending 数据 · GitHub 今日热点 · 基于 MVP.css（MIT）的零框架静态构建
   </footer>
 </main>
+<script src="{depth}assets/freshness.js" defer></script>
 <script src="{depth}assets/app.js" defer></script>
 </body>
 </html>"""
@@ -432,6 +439,7 @@ def main() -> None:
     shutil.copy(ROOT / "assets" / "vendor" / "mvp.css", DIST / "assets" / "vendor" / "mvp.css")
     shutil.copy(ROOT / "assets" / "vendor" / "glass-ui.css", DIST / "assets" / "vendor" / "glass-ui.css")
     shutil.copy(ROOT / "assets" / "style.css", DIST / "assets" / "style.css")
+    shutil.copy(ROOT / "assets" / "freshness.js", DIST / "assets" / "freshness.js")
     shutil.copy(ROOT / "assets" / "app.js", DIST / "assets" / "app.js")
     print(json.dumps({"built": dates, "latest": latest["date"]}, ensure_ascii=False))
 

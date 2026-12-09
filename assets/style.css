@@ -216,3 +216,16 @@ a:hover { color: var(--accent); }
   html { scroll-behavior: auto; }
   .blob { animation: none; }
 }
+
+/* 数据新鲜度：与来源降级分开，时间固定按北京时间显示。 */
+.freshness { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 14px;
+  padding: 12px 16px; margin: 0 0 16px; border-radius: 12px;
+  background: rgba(255, 255, 255, .5); font-size: 12px; color: var(--color-text-secondary); }
+.freshness time { font-variant-numeric: tabular-nums; color: var(--color-text); }
+.freshness-status { font-weight: 600; color: #37634d; }
+.freshness small { width: 100%; color: var(--faint); font-size: 11px; }
+.freshness[data-state="stale"], .freshness[data-state="unknown"] {
+  background: rgba(249, 214, 172, .55); box-shadow: inset 3px 0 #ad6132; }
+.freshness[data-state="stale"] .freshness-status,
+.freshness[data-state="unknown"] .freshness-status { color: #8c421f; }
+.freshness[data-state="archive"] .freshness-status { color: var(--faint); }
