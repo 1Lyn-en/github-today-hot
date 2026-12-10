@@ -23,7 +23,7 @@ dist/                        构建产物（部署目录，含 index.html、arch
 
 ## 自动化出刊流水线
 
-`.github/workflows/daily.yml` 每天 10:15（北京时间，cron `15 2 * * *`）执行，并在 20:15（cron `15 12 * * *`）兜底重跑一次；也支持手动 `workflow_dispatch`（可传入 `target_count`）：
+`.github/workflows/daily.yml` 北京时间上午设置 4 个冗余窗口（10:15 / 10:45 / 11:15 / 11:45，对应 cron `15/45 2`、`15/45 3` UTC）确保 12:00 前出刊，另在 20:15（cron `15 12 * * *`）晚间兜底；也支持手动 `workflow_dispatch`（可传入 `target_count`）：
 
 1. **采集**：`collect.py` 调用 3 个 GitHub Search 查询（≤150 条候选）+ 抓取 Trending daily HTML，任一来源失败只降级、不阻塞，状态写入 `sourceStatus` 由前端显式透出。
 2. **截断**：程序按星标增速、总量、更新新鲜度、Trending 交叉、快照增长评分排序，截断到 `TARGET_COUNT`（默认 15）。
@@ -138,7 +138,8 @@ python3 build.py
 - 仓库已接通 https://github.com/1Lyn-en/github-today-hot ，默认分支 main；Actions 和 Pages 已实跑成功。
 - `daily.yml` 只部署到 **GitHub Pages**，不会更新 `88bb300f9e2c.aime-site.bytedance.net`。Aime 地址是单独上传的静态快照；本次补跑后已手动重部署。
 - 启用 Pages 后以 workflow 输出的 `page_url` 为持续更新网址。不要把 Aime 预览地址当作 Pages 地址。
-- GitHub 的 cron 是 UTC，`15 2 * * *` 对应北京时间 10:15，不是精确到秒的服务承诺；高负载时 schedule 可能延迟甚至整次丢弃（2026-12-10 早班即未触发，历史 schedule 运行数为 0）。因此另设 `15 12 * * *`（北京 20:15）兜底：当天已出刊时 `collect.py` 自动跳过写入，重复触发无副作用。schedule 只从默认分支运行，还需检查仓库 Actions 是否启用、Pages Source 是否为 GitHub Actions、分支保护是否允许回写。
+- GitHub 的 cron 是 UTC，且不是精确到秒的服务承诺；高负载时 schedule 可能延迟甚至整次丢弃（2026-12-10 早班即未触发，历史 schedule 运行数为 0）。因此采用多窗口冗余：上午 10:15 / 10:45 / 11:15 / 11:45 四次尝试，全部被丢弃时再由 20:15 晚间窗口补齐。当天已出刊时 `collect.py` 直接跳过写入，回写步骤对无 diff 的变更跳过提交，重复触发无副作用。schedule 只从默认分支运行，还需检查仓库 Actions 是否启用、Pages Source 是否为 GitHub Actions、分支保护是否允许回写。
+- GitHub Pages 的 HTML 响应头为 `Cache-Control: max-age=600`（10 分钟 CDN/浏览器缓存）：部署完成后最迟约 10 分钟全网可见最新页面；个人浏览器仍显示旧页时可强制刷新（Ctrl/Cmd+Shift+R），以页面顶部「最近成功采集时间」为准。
 - 手动 `workflow_dispatch` 现已传 `FORCE=1`，同日修改入选数可重新采集。空采集结果返回非零并保留已有刊物/快照。
 - 原文完全一致时复用历史中文译文；新增/变化描述仍需配置翻译 Secrets。缺失配置会记录降级，不会把旧译文套到新原文。
 - 回归测试：`python3 -m unittest discover -s tests -v`。
