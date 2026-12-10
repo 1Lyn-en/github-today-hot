@@ -1,0 +1,686 @@
+{
+  "date": "2026-12-10",
+  "issue": 3,
+  "title": "今日热点：15 个正在升温的开源项目",
+  "summary": "从 162 条 GitHub 候选中按星标增速与活跃度截断出 15 个项目；事实字段来自官方接口，未经过模型改写。",
+  "mode": "live",
+  "editorMode": "programmatic",
+  "notice": "自动化采集（GitHub Search + Trending）；中文描述为机器翻译，星标、语言等事实字段未经模型改写。",
+  "collectedAt": "2026-12-10T07:08:44Z",
+  "publishedAt": "2026-12-10T07:08:39Z",
+  "sourceStatus": [
+    {
+      "source": "github-search",
+      "status": "ok",
+      "fetchedAt": "2026-12-10T07:08:39Z",
+      "message": "3/3 个查询成功，读取 150 条；已使用 GITHUB_TOKEN 提额",
+      "rawCount": 150,
+      "normalizedCount": 147,
+      "raw": [
+        {
+          "query": "created:>=2026-12-03 stars:>=5",
+          "status": 200,
+          "count": 50
+        },
+        {
+          "query": "pushed:>=2026-12-07 stars:>=100",
+          "status": 200,
+          "count": 50
+        },
+        {
+          "query": "created:>=2026-11-10 stars:>=50",
+          "status": 200,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "source": "github-trending",
+      "status": "ok",
+      "fetchedAt": "2026-12-10T07:08:39Z",
+      "message": "Trending daily 解析出 12 个仓库",
+      "rawCount": 12,
+      "normalizedCount": 12
+    },
+    {
+      "source": "llm-translate",
+      "status": "degraded",
+      "fetchedAt": "2026-12-10T07:08:44Z",
+      "message": "中文覆盖 10/15 条（原文一致时复用历史译文）；未配置 LLM_MODEL/OPENAI_BASE_URL/OPENAI_API_KEY，跳过中文翻译"
+    }
+  ],
+  "metadata": {
+    "targetCount": 15,
+    "degraded": true
+  },
+  "pipelineStats": {
+    "rawCandidateCount": 162,
+    "normalizedCandidateCount": 159,
+    "dedupedCandidateCount": 147,
+    "eligibleCandidateCount": 147,
+    "selectedCount": 15
+  },
+  "projects": [
+    {
+      "name": "stablyai/orca",
+      "githubUrl": "https://github.com/stablyai/orca",
+      "canonicalUrl": "https://github.com/stablyai/orca",
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "descriptionZh": "用你自己的订阅（如 Claude Code、Grok、Codex）运行一整支机器人舰队，支持桌面、移动端与远程运行时",
+      "stars": 170585,
+      "forks": 10949,
+      "recentGrowth": 2878,
+      "growthSource": "snapshot",
+      "language": "TypeScript",
+      "topics": [
+        "agent-ide",
+        "ai-agents",
+        "automation",
+        "bot",
+        "claude-code"
+      ],
+      "createdAt": "2026-03-17T03:28:57Z",
+      "updatedAt": "2026-12-10T07:08:41Z",
+      "pushedAt": "2026-12-10T07:07:15Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +2878",
+          "新仓约 637 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 2878 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "agent-ide",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "wrong-nebula/sculta",
+      "githubUrl": "https://github.com/wrong-nebula/sculta",
+      "canonicalUrl": "https://github.com/wrong-nebula/sculta",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "descriptionZh": "面向 AI 智能体的 1.2 MB 纯 Rust 三维建模引擎，提供 B-rep 建模、CLI 和 MCP 服务，可独立替代无界面的 Blender。",
+      "stars": 16324,
+      "forks": 1325,
+      "recentGrowth": 1920,
+      "growthSource": "snapshot",
+      "language": "Rust",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf"
+      ],
+      "createdAt": "2026-12-02T18:09:07Z",
+      "updatedAt": "2026-12-10T07:07:32Z",
+      "pushedAt": "2026-12-09T18:40:26Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +1920",
+          "新仓约 2332 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1920 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "3d",
+        "3mf"
+      ]
+    },
+    {
+      "name": "larpcity/larp",
+      "githubUrl": "https://github.com/larpcity/larp",
+      "canonicalUrl": "https://github.com/larpcity/larp",
+      "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+      "descriptionZh": "Xbox Series 到 Windows D3D12 的兼容层源码，采用 GPL-3.0-or-later 许可，不含游戏文件、代码或素材。",
+      "stars": 14672,
+      "forks": 2344,
+      "recentGrowth": 1914,
+      "growthSource": "snapshot",
+      "language": "HLSL",
+      "topics": [],
+      "createdAt": "2026-12-05T11:09:19Z",
+      "updatedAt": "2026-12-10T07:08:22Z",
+      "pushedAt": "2026-12-10T07:05:03Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +1914",
+          "新仓约 3668 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1914 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "HKUDS/Game-Anything",
+      "githubUrl": "https://github.com/HKUDS/Game-Anything",
+      "canonicalUrl": "https://github.com/HKUDS/Game-Anything",
+      "description": "Game-Anything: Play Games. Learn Anything",
+      "descriptionZh": "Game-Anything：通过玩游戏学习各种知识。",
+      "stars": 5226,
+      "forks": 482,
+      "recentGrowth": 1452,
+      "growthSource": "snapshot",
+      "language": "JavaScript",
+      "topics": [
+        "agentic-ai",
+        "ai-agents",
+        "browser-games",
+        "edtech",
+        "game-based-learning"
+      ],
+      "createdAt": "2026-12-06T05:12:35Z",
+      "updatedAt": "2026-12-10T07:08:35Z",
+      "pushedAt": "2026-12-10T05:50:37Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +1452",
+          "新仓约 1306 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1452 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "agentic-ai",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "RitOnchain/awesome-claude-trading",
+      "githubUrl": "https://github.com/RitOnchain/awesome-claude-trading",
+      "canonicalUrl": "https://github.com/RitOnchain/awesome-claude-trading",
+      "description": "Curated list of awesome Claude trading resources.",
+      "descriptionZh": "",
+      "stars": 3963,
+      "forks": 580,
+      "recentGrowth": 2154,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "algorithmic-trading",
+        "claude"
+      ],
+      "createdAt": "2026-12-08T10:52:45Z",
+      "updatedAt": "2026-12-10T07:08:23Z",
+      "pushedAt": "2026-12-09T10:21:23Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +2154",
+          "新仓约 3963 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 2154 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "algorithmic-trading",
+        "claude"
+      ]
+    },
+    {
+      "name": "Covex-Code/covex-neuron",
+      "githubUrl": "https://github.com/Covex-Code/covex-neuron",
+      "canonicalUrl": "https://github.com/Covex-Code/covex-neuron",
+      "description": "",
+      "descriptionZh": "",
+      "stars": 2513,
+      "forks": 1265,
+      "recentGrowth": 1254,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [],
+      "createdAt": "2026-12-05T14:06:06Z",
+      "updatedAt": "2026-12-10T07:06:20Z",
+      "pushedAt": "2026-12-09T10:44:07Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +1254",
+          "新仓约 628 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1254 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "morluto/rea",
+      "githubUrl": "https://github.com/morluto/rea",
+      "canonicalUrl": "https://github.com/morluto/rea",
+      "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+      "descriptionZh": "逆向工程一切，重新构想一切：从 App 行为到原生二进制，万物皆可 RE",
+      "stars": 495032,
+      "forks": 119180,
+      "recentGrowth": 990,
+      "growthSource": "snapshot",
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "android",
+        "claude-code",
+        "cli"
+      ],
+      "createdAt": "2026-04-14T00:51:32Z",
+      "updatedAt": "2026-12-10T07:07:54Z",
+      "pushedAt": "2026-12-10T07:05:04Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 19.8,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 84.8,
+        "signals": [
+          "快照实增 +990",
+          "新仓约 2063 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 990 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "agent-skills",
+        "ai"
+      ]
+    },
+    {
+      "name": "QwinkleTee/fastsh",
+      "githubUrl": "https://github.com/QwinkleTee/fastsh",
+      "canonicalUrl": "https://github.com/QwinkleTee/fastsh",
+      "description": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
+      "descriptionZh": "",
+      "stars": 1740,
+      "forks": 103,
+      "recentGrowth": 755,
+      "growthSource": "snapshot",
+      "language": "Rust",
+      "topics": [],
+      "createdAt": "2026-12-06T10:15:16Z",
+      "updatedAt": "2026-12-10T07:08:04Z",
+      "pushedAt": "2026-12-09T20:18:36Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 15.1,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 80.1,
+        "signals": [
+          "快照实增 +755",
+          "新仓约 580 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 755 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "microsoft/FreeHand",
+      "githubUrl": "https://github.com/microsoft/FreeHand",
+      "canonicalUrl": "https://github.com/microsoft/FreeHand",
+      "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
+      "descriptionZh": "",
+      "stars": 9434,
+      "forks": 684,
+      "recentGrowth": 717,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "agent-harness",
+        "agentopt",
+        "ai-agents",
+        "cli",
+        "coding-agent"
+      ],
+      "createdAt": "2026-11-17T09:07:41Z",
+      "updatedAt": "2026-12-10T07:03:26Z",
+      "pushedAt": "2026-12-10T05:20:20Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 14.34,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 79.3,
+        "signals": [
+          "快照实增 +717",
+          "新仓约 429 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 717 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "agent-harness",
+        "agentopt"
+      ]
+    },
+    {
+      "name": "mattpocock/skills",
+      "githubUrl": "https://github.com/mattpocock/skills",
+      "canonicalUrl": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "descriptionZh": "写给真实工程师的技能集，直接来自作者的 .agents 目录",
+      "stars": 343863,
+      "forks": 29202,
+      "recentGrowth": 711,
+      "growthSource": "snapshot",
+      "language": "Shell",
+      "topics": [],
+      "createdAt": "2026-02-03T11:15:53Z",
+      "updatedAt": "2026-12-10T07:07:58Z",
+      "pushedAt": "2026-12-09T11:24:15Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 14.22,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 79.2,
+        "signals": [
+          "快照实增 +711",
+          "新仓约 1113 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 711 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "affaan-m/ECC",
+      "githubUrl": "https://github.com/affaan-m/ECC",
+      "canonicalUrl": "https://github.com/affaan-m/ECC",
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "descriptionZh": "智能体外壳性能优化系统：为 Claude Code、Codex、Opencode、Cursor 等提供技能、记忆、安全与研究优先的开发模式",
+      "stars": 320429,
+      "forks": 46937,
+      "recentGrowth": 665,
+      "growthSource": "snapshot",
+      "language": "JavaScript",
+      "topics": [
+        "ai-agents",
+        "anthropic",
+        "claude",
+        "claude-code",
+        "developer-tools"
+      ],
+      "createdAt": "2026-01-18T00:51:51Z",
+      "updatedAt": "2026-12-10T07:05:39Z",
+      "pushedAt": "2026-12-10T04:25:46Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 13.3,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 78.3,
+        "signals": [
+          "快照实增 +665",
+          "新仓约 983 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 665 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-agents",
+        "anthropic"
+      ]
+    },
+    {
+      "name": "liebridunin1973/meshmuse",
+      "githubUrl": "https://github.com/liebridunin1973/meshmuse",
+      "canonicalUrl": "https://github.com/liebridunin1973/meshmuse",
+      "description": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let external AI clients connect.",
+      "descriptionZh": "",
+      "stars": 1419,
+      "forks": 19,
+      "recentGrowth": 590,
+      "growthSource": "snapshot",
+      "language": "—",
+      "topics": [
+        "3d-modeling",
+        "ai-3d",
+        "ai-assistant",
+        "automation",
+        "blender"
+      ],
+      "createdAt": "2026-12-07T01:16:07Z",
+      "updatedAt": "2026-12-10T04:09:09Z",
+      "pushedAt": "2026-12-10T07:03:16Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 11.8,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 76.8,
+        "signals": [
+          "快照实增 +590",
+          "新仓约 473 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 590 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "3d-modeling",
+        "ai-3d"
+      ]
+    },
+    {
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "githubUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "canonicalUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "descriptionZh": "为跨平台专业 UI/UX 构建提供设计知识的 AI 技能。",
+      "stars": 161855,
+      "forks": 16990,
+      "recentGrowth": 489,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ai-skills",
+        "antigravity",
+        "claude",
+        "claude-code",
+        "codex"
+      ],
+      "createdAt": "2025-11-30T11:36:31Z",
+      "updatedAt": "2026-12-10T07:05:14Z",
+      "pushedAt": "2026-12-10T07:06:18Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 9.78,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 74.8,
+        "signals": [
+          "快照实增 +489",
+          "新仓约 433 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 489 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-skills",
+        "antigravity"
+      ]
+    },
+    {
+      "name": "obra/superpowers",
+      "githubUrl": "https://github.com/obra/superpowers",
+      "canonicalUrl": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "descriptionZh": "一套真正可用的智能体技能框架与软件开发方法论",
+      "stars": 335651,
+      "forks": 29960,
+      "recentGrowth": 481,
+      "growthSource": "snapshot",
+      "language": "Shell",
+      "topics": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc"
+      ],
+      "createdAt": "2025-10-09T19:45:18Z",
+      "updatedAt": "2026-12-10T07:07:57Z",
+      "pushedAt": "2026-12-10T05:19:38Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 9.62,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 74.6,
+        "signals": [
+          "快照实增 +481",
+          "新仓约 788 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 481 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai",
+        "brainstorming"
+      ]
+    },
+    {
+      "name": "Graphify-Labs/graphify",
+      "githubUrl": "https://github.com/Graphify-Labs/graphify",
+      "canonicalUrl": "https://github.com/Graphify-Labs/graphify",
+      "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+      "descriptionZh": "将代码库、文档、SQL 结构、配置和 PDF 转为可查询知识图谱；支持多种编程助手，本地 AST 解析、关系可解释，无需向量库。",
+      "stars": 159215,
+      "forks": 15340,
+      "recentGrowth": 415,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "antigravity",
+        "ast",
+        "claude-code",
+        "code-analysis"
+      ],
+      "createdAt": "2026-04-03T15:49:07Z",
+      "updatedAt": "2026-12-10T07:05:05Z",
+      "pushedAt": "2026-12-09T01:27:19Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 8.3,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 73.3,
+        "signals": [
+          "快照实增 +415",
+          "新仓约 637 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 415 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-agents",
+        "antigravity"
+      ]
+    }
+  ]
+}
