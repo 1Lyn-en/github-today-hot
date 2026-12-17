@@ -1,0 +1,694 @@
+{
+  "date": "2026-12-17",
+  "issue": 10,
+  "title": "今日热点：15 个正在升温的开源项目",
+  "summary": "从 162 条 GitHub 候选中按星标增速与活跃度截断出 15 个项目；事实字段来自官方接口，未经过模型改写。",
+  "mode": "live",
+  "editorMode": "programmatic",
+  "notice": "自动化采集（GitHub Search + Trending）；中文描述为机器翻译，星标、语言等事实字段未经模型改写。",
+  "collectedAt": "2026-12-17T03:20:26Z",
+  "publishedAt": "2026-12-17T03:20:21Z",
+  "sourceStatus": [
+    {
+      "source": "github-search",
+      "status": "ok",
+      "fetchedAt": "2026-12-17T03:20:21Z",
+      "message": "3/3 个查询成功，读取 150 条；已使用 GITHUB_TOKEN 提额",
+      "rawCount": 150,
+      "normalizedCount": 145,
+      "raw": [
+        {
+          "query": "created:>=2026-12-10 stars:>=5",
+          "status": 200,
+          "count": 50
+        },
+        {
+          "query": "pushed:>=2026-12-14 stars:>=100",
+          "status": 200,
+          "count": 50
+        },
+        {
+          "query": "created:>=2026-11-17 stars:>=50",
+          "status": 200,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "source": "github-trending",
+      "status": "ok",
+      "fetchedAt": "2026-12-17T03:20:21Z",
+      "message": "Trending daily 解析出 12 个仓库",
+      "rawCount": 12,
+      "normalizedCount": 12
+    },
+    {
+      "source": "llm-translate",
+      "status": "degraded",
+      "fetchedAt": "2026-12-17T03:20:26Z",
+      "message": "中文覆盖 5/15 条（原文一致时复用历史译文）；未配置 LLM_MODEL/OPENAI_BASE_URL/OPENAI_API_KEY，跳过中文翻译"
+    }
+  ],
+  "metadata": {
+    "targetCount": 15,
+    "degraded": true
+  },
+  "pipelineStats": {
+    "rawCandidateCount": 162,
+    "normalizedCandidateCount": 157,
+    "dedupedCandidateCount": 145,
+    "eligibleCandidateCount": 145,
+    "selectedCount": 15
+  },
+  "projects": [
+    {
+      "name": "mattpocock/skills",
+      "githubUrl": "https://github.com/mattpocock/skills",
+      "canonicalUrl": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "descriptionZh": "写给真实工程师的技能集，直接来自作者的 .agents 目录",
+      "stars": 349780,
+      "forks": 29665,
+      "recentGrowth": 1343,
+      "growthSource": "snapshot",
+      "language": "Shell",
+      "topics": [],
+      "createdAt": "2026-02-03T11:15:53Z",
+      "updatedAt": "2026-12-17T03:20:07Z",
+      "pushedAt": "2026-12-16T08:07:36Z",
+      "sources": [
+        "github-search",
+        "github-trending"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 12,
+        "total": 102,
+        "signals": [
+          "快照实增 +1343",
+          "新仓约 1107 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1343 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "stablyai/orca",
+      "githubUrl": "https://github.com/stablyai/orca",
+      "canonicalUrl": "https://github.com/stablyai/orca",
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "descriptionZh": "用你自己的订阅（如 Claude Code、Grok、Codex）运行一整支机器人舰队，支持桌面、移动端与远程运行时",
+      "stars": 189375,
+      "forks": 12213,
+      "recentGrowth": 2939,
+      "growthSource": "snapshot",
+      "language": "TypeScript",
+      "topics": [
+        "agent-ide",
+        "ai-agents",
+        "automation",
+        "bot",
+        "claude-code"
+      ],
+      "createdAt": "2026-03-17T03:28:57Z",
+      "updatedAt": "2026-12-17T03:20:22Z",
+      "pushedAt": "2026-12-17T03:17:31Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +2939",
+          "新仓约 691 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 2939 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "agent-ide",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "walidboulanouar/freefall",
+      "githubUrl": "https://github.com/walidboulanouar/freefall",
+      "canonicalUrl": "https://github.com/walidboulanouar/freefall",
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "descriptionZh": "",
+      "stars": 19550,
+      "forks": 3500,
+      "recentGrowth": 11277,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ai-agent",
+        "claude",
+        "computer-use",
+        "desktop-agent",
+        "gemini"
+      ],
+      "createdAt": "2026-12-15T00:03:35Z",
+      "updatedAt": "2026-12-17T03:20:11Z",
+      "pushedAt": "2026-12-16T21:40:52Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +11277",
+          "新仓约 9775 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 11277 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-agent",
+        "claude"
+      ]
+    },
+    {
+      "name": "LewisOrton/tailremote",
+      "githubUrl": "https://github.com/LewisOrton/tailremote",
+      "canonicalUrl": "https://github.com/LewisOrton/tailremote",
+      "description": "The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omarchy), ultra-low-latency, butter smooth, over Tailscale & LAN.",
+      "descriptionZh": "",
+      "stars": 9076,
+      "forks": 768,
+      "recentGrowth": 1542,
+      "growthSource": "snapshot",
+      "language": "C",
+      "topics": [
+        "hevc",
+        "hyprland",
+        "linux",
+        "low-latency",
+        "macos"
+      ],
+      "createdAt": "2026-12-02T11:33:28Z",
+      "updatedAt": "2026-12-17T03:19:39Z",
+      "pushedAt": "2026-12-16T16:15:45Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +1542",
+          "新仓约 648 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1542 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "hevc",
+        "hyprland"
+      ]
+    },
+    {
+      "name": "saadkamal/opensky",
+      "githubUrl": "https://github.com/saadkamal/opensky",
+      "canonicalUrl": "https://github.com/saadkamal/opensky",
+      "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+      "descriptionZh": "",
+      "stars": 3200,
+      "forks": 460,
+      "recentGrowth": 2202,
+      "growthSource": "snapshot",
+      "language": "JavaScript",
+      "topics": [
+        "ai-agent",
+        "chatgpt",
+        "codex",
+        "computer-use",
+        "desktop-agent"
+      ],
+      "createdAt": "2026-12-14T22:23:08Z",
+      "updatedAt": "2026-12-17T03:17:03Z",
+      "pushedAt": "2026-12-17T03:14:18Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +2202",
+          "新仓约 1600 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 2202 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-agent",
+        "chatgpt"
+      ]
+    },
+    {
+      "name": "morluto/rea",
+      "githubUrl": "https://github.com/morluto/rea",
+      "canonicalUrl": "https://github.com/morluto/rea",
+      "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+      "descriptionZh": "逆向工程一切，重新构想一切：从 App 行为到原生二进制，万物皆可 RE",
+      "stars": 501934,
+      "forks": 120258,
+      "recentGrowth": 1218,
+      "growthSource": "snapshot",
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "android",
+        "claude-code",
+        "cli"
+      ],
+      "createdAt": "2026-04-14T00:51:32Z",
+      "updatedAt": "2026-12-17T03:18:30Z",
+      "pushedAt": "2026-12-17T03:19:51Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 24.36,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 89.4,
+        "signals": [
+          "快照实增 +1218",
+          "新仓约 2032 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1218 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "agent-skills",
+        "ai"
+      ]
+    },
+    {
+      "name": "rokartur/rscode",
+      "githubUrl": "https://github.com/rokartur/rscode",
+      "canonicalUrl": "https://github.com/rokartur/rscode",
+      "description": "Visual Studio Code, rebuilt in Rust",
+      "descriptionZh": "",
+      "stars": 11938,
+      "forks": 701,
+      "recentGrowth": 1003,
+      "growthSource": "snapshot",
+      "language": "Rust",
+      "topics": [],
+      "createdAt": "2026-11-25T10:08:13Z",
+      "updatedAt": "2026-12-17T03:19:41Z",
+      "pushedAt": "2026-12-17T01:19:46Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 20.06,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 85.1,
+        "signals": [
+          "快照实增 +1003",
+          "新仓约 568 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1003 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "wrong-nebula/sculta",
+      "githubUrl": "https://github.com/wrong-nebula/sculta",
+      "canonicalUrl": "https://github.com/wrong-nebula/sculta",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "descriptionZh": "面向 AI 智能体的 1.2 MB 纯 Rust 三维建模引擎，提供 B-rep 建模、CLI 和 MCP 服务，可独立替代无界面的 Blender。",
+      "stars": 30128,
+      "forks": 2300,
+      "recentGrowth": 1601,
+      "growthSource": "snapshot",
+      "language": "Rust",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf"
+      ],
+      "createdAt": "2026-12-02T18:09:07Z",
+      "updatedAt": "2026-12-17T03:20:16Z",
+      "pushedAt": "2026-12-14T15:15:39Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 10,
+        "crossSource": 0,
+        "total": 85,
+        "signals": [
+          "快照实增 +1601",
+          "新仓约 2152 stars/day"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1601 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "3d",
+        "3mf"
+      ]
+    },
+    {
+      "name": "skuza-oss/vodka",
+      "githubUrl": "https://github.com/skuza-oss/vodka",
+      "canonicalUrl": "https://github.com/skuza-oss/vodka",
+      "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
+      "descriptionZh": "",
+      "stars": 12547,
+      "forks": 1425,
+      "recentGrowth": 992,
+      "growthSource": "snapshot",
+      "language": "HLSL",
+      "topics": [],
+      "createdAt": "2026-12-06T21:12:44Z",
+      "updatedAt": "2026-12-17T03:20:00Z",
+      "pushedAt": "2026-12-17T02:01:30Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 19.84,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 84.8,
+        "signals": [
+          "快照实增 +992",
+          "新仓约 1255 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 992 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "gary23w/f-ck_data_brokers",
+      "githubUrl": "https://github.com/gary23w/f-ck_data_brokers",
+      "canonicalUrl": "https://github.com/gary23w/f-ck_data_brokers",
+      "description": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+      "descriptionZh": "",
+      "stars": 10187,
+      "forks": 751,
+      "recentGrowth": 761,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ccpa",
+        "cli",
+        "data-brokers",
+        "data-deletion",
+        "gdpr"
+      ],
+      "createdAt": "2026-11-26T17:53:07Z",
+      "updatedAt": "2026-12-17T03:19:16Z",
+      "pushedAt": "2026-12-16T19:56:03Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 15.22,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 80.2,
+        "signals": [
+          "快照实增 +761",
+          "新仓约 509 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 761 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ccpa",
+        "cli"
+      ]
+    },
+    {
+      "name": "tiann/iDroid",
+      "githubUrl": "https://github.com/tiann/iDroid",
+      "canonicalUrl": "https://github.com/tiann/iDroid",
+      "description": "Open an app. You're in iOS.",
+      "descriptionZh": "",
+      "stars": 14822,
+      "forks": 1652,
+      "recentGrowth": 741,
+      "growthSource": "snapshot",
+      "language": "C++",
+      "topics": [
+        "android",
+        "ios",
+        "virtual-machine"
+      ],
+      "createdAt": "2026-12-09T12:52:57Z",
+      "updatedAt": "2026-12-17T03:16:05Z",
+      "pushedAt": "2026-12-17T03:18:22Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 14.82,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 79.8,
+        "signals": [
+          "快照实增 +741",
+          "新仓约 2117 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 741 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "name": "obra/superpowers",
+      "githubUrl": "https://github.com/obra/superpowers",
+      "canonicalUrl": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "descriptionZh": "一套真正可用的智能体技能框架与软件开发方法论",
+      "stars": 339254,
+      "forks": 30219,
+      "recentGrowth": 651,
+      "growthSource": "snapshot",
+      "language": "Shell",
+      "topics": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc"
+      ],
+      "createdAt": "2025-10-09T19:45:18Z",
+      "updatedAt": "2026-12-17T03:18:39Z",
+      "pushedAt": "2026-12-16T18:56:55Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 13.02,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 78.0,
+        "signals": [
+          "快照实增 +651",
+          "新仓约 783 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 651 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai",
+        "brainstorming"
+      ]
+    },
+    {
+      "name": "future-agi/omega",
+      "githubUrl": "https://github.com/future-agi/omega",
+      "canonicalUrl": "https://github.com/future-agi/omega",
+      "description": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
+      "descriptionZh": "",
+      "stars": 1485,
+      "forks": 52,
+      "recentGrowth": 577,
+      "growthSource": "snapshot",
+      "language": "TypeScript",
+      "topics": [
+        "agent-framework",
+        "ai-agents",
+        "autonomous-agents",
+        "mcp",
+        "multi-agent"
+      ],
+      "createdAt": "2026-12-10T07:24:56Z",
+      "updatedAt": "2026-12-17T03:19:06Z",
+      "pushedAt": "2026-12-16T22:03:20Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 11.54,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 76.5,
+        "signals": [
+          "快照实增 +577",
+          "新仓约 248 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 577 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "agent-framework",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "DietrichGebert/ponytail",
+      "githubUrl": "https://github.com/DietrichGebert/ponytail",
+      "canonicalUrl": "https://github.com/DietrichGebert/ponytail",
+      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "descriptionZh": "",
+      "stars": 214823,
+      "forks": 12579,
+      "recentGrowth": 798,
+      "growthSource": "snapshot",
+      "language": "JavaScript",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude",
+        "claude-code",
+        "claude-code-plugin"
+      ],
+      "createdAt": "2026-06-12T00:52:37Z",
+      "updatedAt": "2026-12-17T03:20:22Z",
+      "pushedAt": "2026-12-14T17:44:57Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 15.96,
+        "freshness": 10,
+        "crossSource": 0,
+        "total": 76.0,
+        "signals": [
+          "快照实增 +798",
+          "新仓约 1143 stars/day"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 798 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "agent-skills",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "deepseek-ai/deepseek-harness",
+      "githubUrl": "https://github.com/deepseek-ai/deepseek-harness",
+      "canonicalUrl": "https://github.com/deepseek-ai/deepseek-harness",
+      "description": "DeepSeek Harness: Everything is a Plugin.",
+      "descriptionZh": "",
+      "stars": 296191,
+      "forks": 37263,
+      "recentGrowth": 534,
+      "growthSource": "snapshot",
+      "language": "TypeScript",
+      "topics": [
+        "ai-agents",
+        "cordis",
+        "dsh",
+        "dsh-plugin"
+      ],
+      "createdAt": "2026-08-13T11:56:32Z",
+      "updatedAt": "2026-12-17T03:20:16Z",
+      "pushedAt": "2026-12-16T08:21:56Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 10.68,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 75.7,
+        "signals": [
+          "快照实增 +534",
+          "新仓约 2370 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 534 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-agents",
+        "cordis"
+      ]
+    }
+  ]
+}
