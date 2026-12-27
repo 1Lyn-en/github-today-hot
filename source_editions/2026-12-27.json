@@ -1,0 +1,699 @@
+{
+  "date": "2026-12-27",
+  "issue": 20,
+  "title": "今日热点：15 个正在升温的开源项目",
+  "summary": "从 165 条 GitHub 候选中按星标增速与活跃度截断出 15 个项目；事实字段来自官方接口，未经过模型改写。",
+  "mode": "live",
+  "editorMode": "programmatic",
+  "notice": "自动化采集（GitHub Search + Trending）；中文描述为机器翻译，星标、语言等事实字段未经模型改写。",
+  "collectedAt": "2026-12-27T08:51:34Z",
+  "publishedAt": "2026-12-27T08:51:30Z",
+  "sourceStatus": [
+    {
+      "source": "github-search",
+      "status": "ok",
+      "fetchedAt": "2026-12-27T08:51:30Z",
+      "message": "3/3 个查询成功，读取 150 条；已使用 GITHUB_TOKEN 提额",
+      "rawCount": 150,
+      "normalizedCount": 146,
+      "raw": [
+        {
+          "query": "created:>=2026-12-20 stars:>=5",
+          "status": 200,
+          "count": 50
+        },
+        {
+          "query": "pushed:>=2026-12-24 stars:>=100",
+          "status": 200,
+          "count": 50
+        },
+        {
+          "query": "created:>=2026-11-27 stars:>=50",
+          "status": 200,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "source": "github-trending",
+      "status": "ok",
+      "fetchedAt": "2026-12-27T08:51:30Z",
+      "message": "Trending daily 解析出 15 个仓库",
+      "rawCount": 15,
+      "normalizedCount": 15
+    },
+    {
+      "source": "llm-translate",
+      "status": "degraded",
+      "fetchedAt": "2026-12-27T08:51:34Z",
+      "message": "中文覆盖 4/15 条（原文一致时复用历史译文）；未配置 LLM_MODEL/OPENAI_BASE_URL/OPENAI_API_KEY，跳过中文翻译"
+    }
+  ],
+  "metadata": {
+    "targetCount": 15,
+    "degraded": true
+  },
+  "pipelineStats": {
+    "rawCandidateCount": 165,
+    "normalizedCandidateCount": 161,
+    "dedupedCandidateCount": 146,
+    "eligibleCandidateCount": 146,
+    "selectedCount": 15
+  },
+  "projects": [
+    {
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "githubUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "canonicalUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "descriptionZh": "为跨平台专业 UI/UX 构建提供设计知识的 AI 技能。",
+      "stars": 173392,
+      "forks": 17984,
+      "recentGrowth": 1250,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ai-skills",
+        "antigravity",
+        "claude",
+        "claude-code",
+        "codex"
+      ],
+      "createdAt": "2025-11-30T11:36:31Z",
+      "updatedAt": "2026-12-27T08:50:24Z",
+      "pushedAt": "2026-12-27T07:07:35Z",
+      "sources": [
+        "github-search",
+        "github-trending"
+      ],
+      "score": {
+        "snapshotGrowth": 25.0,
+        "freshness": 15,
+        "crossSource": 12,
+        "total": 102.0,
+        "signals": [
+          "快照实增 +1250",
+          "新仓约 443 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1250 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-skills",
+        "antigravity"
+      ]
+    },
+    {
+      "name": "stablyai/orca",
+      "githubUrl": "https://github.com/stablyai/orca",
+      "canonicalUrl": "https://github.com/stablyai/orca",
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "descriptionZh": "用你自己的订阅（如 Claude Code、Grok、Codex）运行一整支机器人舰队，支持桌面、移动端与远程运行时",
+      "stars": 215868,
+      "forks": 14094,
+      "recentGrowth": 1765,
+      "growthSource": "snapshot",
+      "language": "TypeScript",
+      "topics": [
+        "ade",
+        "agent-ide",
+        "ai-agents",
+        "automation",
+        "bot"
+      ],
+      "createdAt": "2026-03-17T03:28:57Z",
+      "updatedAt": "2026-12-27T08:51:09Z",
+      "pushedAt": "2026-12-27T08:51:12Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +1765",
+          "新仓约 757 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1765 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ade",
+        "agent-ide"
+      ]
+    },
+    {
+      "name": "anomalyco/blood",
+      "githubUrl": "https://github.com/anomalyco/blood",
+      "canonicalUrl": "https://github.com/anomalyco/blood",
+      "description": "A stupidly fast language for building anything.",
+      "descriptionZh": "",
+      "stars": 14433,
+      "forks": 577,
+      "recentGrowth": 2097,
+      "growthSource": "snapshot",
+      "language": "C",
+      "topics": [
+        "blood",
+        "cli",
+        "compiler",
+        "programming-language",
+        "refinement-types"
+      ],
+      "createdAt": "2026-12-12T01:26:58Z",
+      "updatedAt": "2026-12-27T08:49:02Z",
+      "pushedAt": "2026-12-27T08:51:10Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +2097",
+          "新仓约 962 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 2097 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "blood",
+        "cli"
+      ]
+    },
+    {
+      "name": "fursonek/smooth",
+      "githubUrl": "https://github.com/fursonek/smooth",
+      "canonicalUrl": "https://github.com/fursonek/smooth",
+      "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "descriptionZh": "",
+      "stars": 7059,
+      "forks": 707,
+      "recentGrowth": 3161,
+      "growthSource": "snapshot",
+      "language": "Rust",
+      "topics": [],
+      "createdAt": "2026-12-24T22:29:12Z",
+      "updatedAt": "2026-12-27T08:51:20Z",
+      "pushedAt": "2026-12-26T19:38:29Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +3161",
+          "新仓约 3530 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 3161 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "anomalyco/bloodshot",
+      "githubUrl": "https://github.com/anomalyco/bloodshot",
+      "canonicalUrl": "https://github.com/anomalyco/bloodshot",
+      "description": "A code-first film studio written in Blood",
+      "descriptionZh": "",
+      "stars": 3485,
+      "forks": 161,
+      "recentGrowth": 2438,
+      "growthSource": "snapshot",
+      "language": "C",
+      "topics": [],
+      "createdAt": "2026-12-25T22:13:37Z",
+      "updatedAt": "2026-12-27T08:51:20Z",
+      "pushedAt": "2026-12-27T08:49:01Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +2438",
+          "新仓约 3485 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 2438 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "context-dot-dev/blood-browser",
+      "githubUrl": "https://github.com/context-dot-dev/blood-browser",
+      "canonicalUrl": "https://github.com/context-dot-dev/blood-browser",
+      "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+      "descriptionZh": "",
+      "stars": 2488,
+      "forks": 159,
+      "recentGrowth": 1656,
+      "growthSource": "snapshot",
+      "language": "JavaScript",
+      "topics": [
+        "automation",
+        "blood",
+        "browser",
+        "cdp",
+        "headless-browser"
+      ],
+      "createdAt": "2026-12-25T22:36:33Z",
+      "updatedAt": "2026-12-27T08:50:22Z",
+      "pushedAt": "2026-12-27T08:45:34Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +1656",
+          "新仓约 2488 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1656 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "automation",
+        "blood"
+      ]
+    },
+    {
+      "name": "wrong-nebula/sculta",
+      "githubUrl": "https://github.com/wrong-nebula/sculta",
+      "canonicalUrl": "https://github.com/wrong-nebula/sculta",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "descriptionZh": "面向 AI 智能体的 1.2 MB 纯 Rust 三维建模引擎，提供 B-rep 建模、CLI 和 MCP 服务，可独立替代无界面的 Blender。",
+      "stars": 39822,
+      "forks": 3072,
+      "recentGrowth": 993,
+      "growthSource": "snapshot",
+      "language": "Rust",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf"
+      ],
+      "createdAt": "2026-12-02T18:09:07Z",
+      "updatedAt": "2026-12-27T08:50:40Z",
+      "pushedAt": "2026-12-27T08:44:04Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 19.86,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 84.9,
+        "signals": [
+          "快照实增 +993",
+          "新仓约 1659 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 993 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "3d",
+        "3mf"
+      ]
+    },
+    {
+      "name": "morluto/rea",
+      "githubUrl": "https://github.com/morluto/rea",
+      "canonicalUrl": "https://github.com/morluto/rea",
+      "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+      "descriptionZh": "逆向工程一切，重新构想一切：从 App 行为到原生二进制，万物皆可 RE",
+      "stars": 512043,
+      "forks": 121577,
+      "recentGrowth": 939,
+      "growthSource": "snapshot",
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "android",
+        "blood",
+        "claude-code"
+      ],
+      "createdAt": "2026-04-14T00:51:32Z",
+      "updatedAt": "2026-12-27T08:48:13Z",
+      "pushedAt": "2026-12-27T08:51:26Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 18.78,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 83.8,
+        "signals": [
+          "快照实增 +939",
+          "新仓约 1992 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 939 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "agent-skills",
+        "ai"
+      ]
+    },
+    {
+      "name": "walidboulanouar/freefall",
+      "githubUrl": "https://github.com/walidboulanouar/freefall",
+      "canonicalUrl": "https://github.com/walidboulanouar/freefall",
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "descriptionZh": "",
+      "stars": 44851,
+      "forks": 7404,
+      "recentGrowth": 924,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ai-agent",
+        "claude",
+        "computer-use",
+        "desktop-agent",
+        "gemini"
+      ],
+      "createdAt": "2026-12-15T00:03:35Z",
+      "updatedAt": "2026-12-27T08:50:34Z",
+      "pushedAt": "2026-12-27T07:30:52Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 18.48,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 83.5,
+        "signals": [
+          "快照实增 +924",
+          "新仓约 3738 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 924 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-agent",
+        "claude"
+      ]
+    },
+    {
+      "name": "LewisOrton/tailremote",
+      "githubUrl": "https://github.com/LewisOrton/tailremote",
+      "canonicalUrl": "https://github.com/LewisOrton/tailremote",
+      "description": "The fastest remote desktop. 0.5 MB native host (macOS · Windows · Linux), ultra-low-latency, butter smooth, over Tailscale & LAN.",
+      "descriptionZh": "",
+      "stars": 17820,
+      "forks": 1502,
+      "recentGrowth": 901,
+      "growthSource": "snapshot",
+      "language": "C",
+      "topics": [
+        "hevc",
+        "hyprland",
+        "linux",
+        "low-latency",
+        "macos"
+      ],
+      "createdAt": "2026-12-02T11:33:28Z",
+      "updatedAt": "2026-12-27T08:47:48Z",
+      "pushedAt": "2026-12-26T20:52:21Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 18.02,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 83.0,
+        "signals": [
+          "快照实增 +901",
+          "新仓约 742 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 901 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "hevc",
+        "hyprland"
+      ]
+    },
+    {
+      "name": "yetone/alma",
+      "githubUrl": "https://github.com/yetone/alma",
+      "canonicalUrl": "https://github.com/yetone/alma",
+      "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "descriptionZh": "",
+      "stars": 6376,
+      "forks": 1015,
+      "recentGrowth": 826,
+      "growthSource": "snapshot",
+      "language": "Go",
+      "topics": [],
+      "createdAt": "2026-12-24T12:09:19Z",
+      "updatedAt": "2026-12-27T08:47:56Z",
+      "pushedAt": "2026-12-27T07:37:39Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 16.52,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 81.5,
+        "signals": [
+          "快照实增 +826",
+          "新仓约 3188 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 826 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "NVlabs/nanolize",
+      "githubUrl": "https://github.com/NVlabs/nanolize",
+      "canonicalUrl": "https://github.com/NVlabs/nanolize",
+      "description": "Start nano. Stay nano. Nano code2video. https://discord.com/invite/dfVuTAB4GD",
+      "descriptionZh": "",
+      "stars": 3880,
+      "forks": 286,
+      "recentGrowth": 706,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "claude-code",
+        "code2video",
+        "codex",
+        "coding-agents"
+      ],
+      "createdAt": "2026-12-04T16:03:58Z",
+      "updatedAt": "2026-12-27T08:49:52Z",
+      "pushedAt": "2026-12-27T08:30:28Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 14.12,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 79.1,
+        "signals": [
+          "快照实增 +706",
+          "新仓约 176 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 706 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-agents",
+        "claude-code"
+      ]
+    },
+    {
+      "name": "tiann/iDroid",
+      "githubUrl": "https://github.com/tiann/iDroid",
+      "canonicalUrl": "https://github.com/tiann/iDroid",
+      "description": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
+      "descriptionZh": "",
+      "stars": 21778,
+      "forks": 2442,
+      "recentGrowth": 534,
+      "growthSource": "snapshot",
+      "language": "C++",
+      "topics": [
+        "android",
+        "homeview",
+        "ios",
+        "ios-on-android",
+        "ipados"
+      ],
+      "createdAt": "2026-12-09T12:52:57Z",
+      "updatedAt": "2026-12-27T08:45:58Z",
+      "pushedAt": "2026-12-27T08:50:31Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 10.68,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 75.7,
+        "signals": [
+          "快照实增 +534",
+          "新仓约 1281 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 534 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "android",
+        "homeview"
+      ]
+    },
+    {
+      "name": "pingdotgg/t3os",
+      "githubUrl": "https://github.com/pingdotgg/t3os",
+      "canonicalUrl": "https://github.com/pingdotgg/t3os",
+      "description": "An OS for your agents. Pretty sloppy. Early alpha. Be careful.",
+      "descriptionZh": "",
+      "stars": 1473,
+      "forks": 109,
+      "recentGrowth": 507,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "autoinstall",
+        "claude-code",
+        "codex",
+        "computer-use"
+      ],
+      "createdAt": "2026-12-21T09:14:37Z",
+      "updatedAt": "2026-12-27T08:48:20Z",
+      "pushedAt": "2026-12-27T01:21:27Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 10.14,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 75.1,
+        "signals": [
+          "快照实增 +507",
+          "新仓约 295 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 507 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-agents",
+        "autoinstall"
+      ]
+    },
+    {
+      "name": "codeWithNitish01/OpenUltron",
+      "githubUrl": "https://github.com/codeWithNitish01/OpenUltron",
+      "canonicalUrl": "https://github.com/codeWithNitish01/OpenUltron",
+      "description": "Your own voice AI assistant for Windows and Android, for $0. Talk to it, or let Pilot use your PC or phone for you. Asks before anything risky. Free AI keys or fully offline. Open source, built on Stanford's OpenJarvis.",
+      "descriptionZh": "",
+      "stars": 5040,
+      "forks": 795,
+      "recentGrowth": 481,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ai-agent",
+        "ai-assistant",
+        "android",
+        "computer-use",
+        "jarvis"
+      ],
+      "createdAt": "2026-11-28T06:10:41Z",
+      "updatedAt": "2026-12-27T08:49:54Z",
+      "pushedAt": "2026-12-26T23:10:01Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 9.62,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 74.6,
+        "signals": [
+          "快照实增 +481",
+          "新仓约 174 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 481 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-agent",
+        "ai-assistant"
+      ]
+    }
+  ]
+}
