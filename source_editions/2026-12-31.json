@@ -1,0 +1,690 @@
+{
+  "date": "2026-12-31",
+  "issue": 24,
+  "title": "今日热点：15 个正在升温的开源项目",
+  "summary": "从 166 条 GitHub 候选中按星标增速与活跃度截断出 15 个项目；事实字段来自官方接口，未经过模型改写。",
+  "mode": "live",
+  "editorMode": "programmatic",
+  "notice": "自动化采集（GitHub Search + Trending）；中文描述为机器翻译，星标、语言等事实字段未经模型改写。",
+  "collectedAt": "2026-12-31T09:28:06Z",
+  "publishedAt": "2026-12-31T09:28:02Z",
+  "sourceStatus": [
+    {
+      "source": "github-search",
+      "status": "ok",
+      "fetchedAt": "2026-12-31T09:28:02Z",
+      "message": "3/3 个查询成功，读取 150 条；已使用 GITHUB_TOKEN 提额",
+      "rawCount": 150,
+      "normalizedCount": 142,
+      "raw": [
+        {
+          "query": "created:>=2026-12-24 stars:>=5",
+          "status": 200,
+          "count": 50
+        },
+        {
+          "query": "pushed:>=2026-12-28 stars:>=100",
+          "status": 200,
+          "count": 50
+        },
+        {
+          "query": "created:>=2026-12-01 stars:>=50",
+          "status": 200,
+          "count": 50
+        }
+      ]
+    },
+    {
+      "source": "github-trending",
+      "status": "ok",
+      "fetchedAt": "2026-12-31T09:28:02Z",
+      "message": "Trending daily 解析出 16 个仓库",
+      "rawCount": 16,
+      "normalizedCount": 16
+    },
+    {
+      "source": "llm-translate",
+      "status": "degraded",
+      "fetchedAt": "2026-12-31T09:28:06Z",
+      "message": "中文覆盖 7/15 条（原文一致时复用历史译文）；未配置 LLM_MODEL/OPENAI_BASE_URL/OPENAI_API_KEY，跳过中文翻译"
+    }
+  ],
+  "metadata": {
+    "targetCount": 15,
+    "degraded": true
+  },
+  "pipelineStats": {
+    "rawCandidateCount": 166,
+    "normalizedCandidateCount": 158,
+    "dedupedCandidateCount": 142,
+    "eligibleCandidateCount": 142,
+    "selectedCount": 15
+  },
+  "projects": [
+    {
+      "name": "firecrawl/firecrawl",
+      "githubUrl": "https://github.com/firecrawl/firecrawl",
+      "canonicalUrl": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "descriptionZh": "让智能体更聪明的知识基础设施：把智能体连接到整个网页，以及收录万物的 Alexandria 知识库",
+      "stars": 226799,
+      "forks": 11825,
+      "recentGrowth": 1101,
+      "growthSource": "snapshot",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search"
+      ],
+      "createdAt": "2024-04-15T21:02:29Z",
+      "updatedAt": "2026-12-31T09:27:26Z",
+      "pushedAt": "2026-12-31T09:23:04Z",
+      "sources": [
+        "github-search",
+        "github-trending"
+      ],
+      "score": {
+        "snapshotGrowth": 22.02,
+        "freshness": 15,
+        "crossSource": 12,
+        "total": 99.0,
+        "signals": [
+          "快照实增 +1101",
+          "新仓约 229 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1101 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "mattpocock/skills",
+      "githubUrl": "https://github.com/mattpocock/skills",
+      "canonicalUrl": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "descriptionZh": "写给真实工程师的技能集，直接来自作者的 .agents 目录",
+      "stars": 362932,
+      "forks": 30686,
+      "recentGrowth": 1445,
+      "growthSource": "snapshot",
+      "language": "Shell",
+      "topics": [],
+      "createdAt": "2026-02-03T11:15:53Z",
+      "updatedAt": "2026-12-31T09:27:44Z",
+      "pushedAt": "2026-12-28T16:13:44Z",
+      "sources": [
+        "github-search",
+        "github-trending"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 10,
+        "crossSource": 12,
+        "total": 97,
+        "signals": [
+          "快照实增 +1445",
+          "新仓约 1100 stars/day"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1445 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "morluto/rea",
+      "githubUrl": "https://github.com/morluto/rea",
+      "canonicalUrl": "https://github.com/morluto/rea",
+      "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+      "descriptionZh": "逆向工程一切，重新构想一切：从 App 行为到原生二进制，万物皆可 RE",
+      "stars": 517762,
+      "forks": 122334,
+      "recentGrowth": 1444,
+      "growthSource": "snapshot",
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "android",
+        "blood",
+        "claude-code"
+      ],
+      "createdAt": "2026-04-14T00:51:32Z",
+      "updatedAt": "2026-12-31T09:27:54Z",
+      "pushedAt": "2026-12-30T17:27:47Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +1444",
+          "新仓约 1984 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1444 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "agent-skills",
+        "ai"
+      ]
+    },
+    {
+      "name": "stablyai/orca",
+      "githubUrl": "https://github.com/stablyai/orca",
+      "canonicalUrl": "https://github.com/stablyai/orca",
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "descriptionZh": "用你自己的订阅（如 Claude Code、Grok、Codex）运行一整支机器人舰队，支持桌面、移动端与远程运行时",
+      "stars": 227283,
+      "forks": 14853,
+      "recentGrowth": 2796,
+      "growthSource": "snapshot",
+      "language": "TypeScript",
+      "topics": [
+        "ade",
+        "agent-ide",
+        "ai-agents",
+        "automation",
+        "bot"
+      ],
+      "createdAt": "2026-03-17T03:28:57Z",
+      "updatedAt": "2026-12-31T09:26:14Z",
+      "pushedAt": "2026-12-31T09:27:21Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +2796",
+          "新仓约 786 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 2796 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ade",
+        "agent-ide"
+      ]
+    },
+    {
+      "name": "anomalyco/blood",
+      "githubUrl": "https://github.com/anomalyco/blood",
+      "canonicalUrl": "https://github.com/anomalyco/blood",
+      "description": "A stupidly fast language for building anything.",
+      "descriptionZh": "",
+      "stars": 30236,
+      "forks": 1490,
+      "recentGrowth": 4937,
+      "growthSource": "snapshot",
+      "language": "C",
+      "topics": [
+        "blood",
+        "cli",
+        "compiler",
+        "programming-language",
+        "refinement-types"
+      ],
+      "createdAt": "2026-12-12T01:26:58Z",
+      "updatedAt": "2026-12-31T09:27:49Z",
+      "pushedAt": "2026-12-31T09:27:55Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 25,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 90,
+        "signals": [
+          "快照实增 +4937",
+          "新仓约 1591 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 4937 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "blood",
+        "cli"
+      ]
+    },
+    {
+      "name": "NousResearch/hermes-agent",
+      "githubUrl": "https://github.com/NousResearch/hermes-agent",
+      "canonicalUrl": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "descriptionZh": "与你一起成长的 AI 智能体",
+      "stars": 278441,
+      "forks": 63983,
+      "recentGrowth": 646,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt"
+      ],
+      "createdAt": "2025-07-22T22:22:28Z",
+      "updatedAt": "2026-12-31T09:27:58Z",
+      "pushedAt": "2026-12-31T09:23:52Z",
+      "sources": [
+        "github-search",
+        "github-trending"
+      ],
+      "score": {
+        "snapshotGrowth": 12.92,
+        "freshness": 15,
+        "crossSource": 12,
+        "total": 89.9,
+        "signals": [
+          "快照实增 +646",
+          "新仓约 529 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 646 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai",
+        "ai-agent"
+      ]
+    },
+    {
+      "name": "fursonek/smooth",
+      "githubUrl": "https://github.com/fursonek/smooth",
+      "canonicalUrl": "https://github.com/fursonek/smooth",
+      "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "descriptionZh": "",
+      "stars": 13717,
+      "forks": 1483,
+      "recentGrowth": 1136,
+      "growthSource": "snapshot",
+      "language": "Rust",
+      "topics": [],
+      "createdAt": "2026-12-24T22:29:12Z",
+      "updatedAt": "2026-12-31T09:27:10Z",
+      "pushedAt": "2026-12-29T15:32:21Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 22.72,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 87.7,
+        "signals": [
+          "快照实增 +1136",
+          "新仓约 2286 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1136 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "zhinea/tinydroid",
+      "githubUrl": "https://github.com/zhinea/tinydroid",
+      "canonicalUrl": "https://github.com/zhinea/tinydroid",
+      "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
+      "descriptionZh": "",
+      "stars": 4024,
+      "forks": 442,
+      "recentGrowth": 1101,
+      "growthSource": "snapshot",
+      "language": "Rust",
+      "topics": [
+        "adb",
+        "android",
+        "android-emulator",
+        "arm64",
+        "emulator"
+      ],
+      "createdAt": "2026-12-28T04:20:34Z",
+      "updatedAt": "2026-12-31T09:27:37Z",
+      "pushedAt": "2026-12-31T09:20:14Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 22.02,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 87.0,
+        "signals": [
+          "快照实增 +1101",
+          "新仓约 1341 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 1101 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "adb",
+        "android"
+      ]
+    },
+    {
+      "name": "everettjf/PocketNT",
+      "githubUrl": "https://github.com/everettjf/PocketNT",
+      "canonicalUrl": "https://github.com/everettjf/PocketNT",
+      "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
+      "descriptionZh": "",
+      "stars": 3728,
+      "forks": 239,
+      "recentGrowth": 951,
+      "growthSource": "snapshot",
+      "language": "C++",
+      "topics": [
+        "android",
+        "arm64",
+        "compatibility-layer",
+        "direct3d",
+        "emulation"
+      ],
+      "createdAt": "2026-12-26T01:02:34Z",
+      "updatedAt": "2026-12-31T09:26:10Z",
+      "pushedAt": "2026-12-31T08:27:51Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 19.02,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 84.0,
+        "signals": [
+          "快照实增 +951",
+          "新仓约 746 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 951 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "android",
+        "arm64"
+      ]
+    },
+    {
+      "name": "NarYuki/Droidmony",
+      "githubUrl": "https://github.com/NarYuki/Droidmony",
+      "canonicalUrl": "https://github.com/NarYuki/Droidmony",
+      "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
+      "descriptionZh": "",
+      "stars": 2973,
+      "forks": 272,
+      "recentGrowth": 921,
+      "growthSource": "snapshot",
+      "language": "Kotlin",
+      "topics": [],
+      "createdAt": "2026-12-28T08:05:24Z",
+      "updatedAt": "2026-12-31T09:27:38Z",
+      "pushedAt": "2026-12-31T09:16:45Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 18.42,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 83.4,
+        "signals": [
+          "快照实增 +921",
+          "新仓约 991 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 921 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "tiann/iDroid",
+      "githubUrl": "https://github.com/tiann/iDroid",
+      "canonicalUrl": "https://github.com/tiann/iDroid",
+      "description": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
+      "descriptionZh": "",
+      "stars": 24481,
+      "forks": 2669,
+      "recentGrowth": 791,
+      "growthSource": "snapshot",
+      "language": "C++",
+      "topics": [
+        "android",
+        "homeview",
+        "ios",
+        "ios-on-android",
+        "ipados"
+      ],
+      "createdAt": "2026-12-09T12:52:57Z",
+      "updatedAt": "2026-12-31T09:26:22Z",
+      "pushedAt": "2026-12-31T08:52:39Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 15.82,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 80.8,
+        "signals": [
+          "快照实增 +791",
+          "新仓约 1166 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 791 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "android",
+        "homeview"
+      ]
+    },
+    {
+      "name": "anomalyco/bloodshot",
+      "githubUrl": "https://github.com/anomalyco/bloodshot",
+      "canonicalUrl": "https://github.com/anomalyco/bloodshot",
+      "description": "A code-first film studio written in Blood",
+      "descriptionZh": "",
+      "stars": 7988,
+      "forks": 490,
+      "recentGrowth": 785,
+      "growthSource": "snapshot",
+      "language": "C",
+      "topics": [],
+      "createdAt": "2026-12-25T22:13:37Z",
+      "updatedAt": "2026-12-31T09:26:20Z",
+      "pushedAt": "2026-12-31T09:08:01Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 15.7,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 80.7,
+        "signals": [
+          "快照实增 +785",
+          "新仓约 1598 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 785 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": []
+    },
+    {
+      "name": "walidboulanouar/freefall",
+      "githubUrl": "https://github.com/walidboulanouar/freefall",
+      "canonicalUrl": "https://github.com/walidboulanouar/freefall",
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "descriptionZh": "",
+      "stars": 47990,
+      "forks": 7828,
+      "recentGrowth": 665,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ai-agent",
+        "claude",
+        "computer-use",
+        "desktop-agent",
+        "gemini"
+      ],
+      "createdAt": "2026-12-15T00:03:35Z",
+      "updatedAt": "2026-12-31T09:26:26Z",
+      "pushedAt": "2026-12-30T17:25:09Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 13.3,
+        "freshness": 15,
+        "crossSource": 0,
+        "total": 78.3,
+        "signals": [
+          "快照实增 +665",
+          "新仓约 2999 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 665 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-agent",
+        "claude"
+      ]
+    },
+    {
+      "name": "obra/superpowers",
+      "githubUrl": "https://github.com/obra/superpowers",
+      "canonicalUrl": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "descriptionZh": "一套真正可用的智能体技能框架与软件开发方法论",
+      "stars": 346369,
+      "forks": 30681,
+      "recentGrowth": null,
+      "growthSource": "",
+      "language": "Shell",
+      "topics": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc"
+      ],
+      "createdAt": "2025-10-09T19:45:18Z",
+      "updatedAt": "2026-12-31T09:27:22Z",
+      "pushedAt": "2026-12-31T01:49:58Z",
+      "sources": [
+        "github-search",
+        "github-trending"
+      ],
+      "score": {
+        "snapshotGrowth": 0,
+        "freshness": 15,
+        "crossSource": 12,
+        "total": 77,
+        "signals": [
+          "新仓约 775 stars/day",
+          "1 天内有更新"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "近 24 小时有更新，维护活跃。",
+      "audience": "",
+      "editorialTags": [
+        "ai",
+        "brainstorming"
+      ]
+    },
+    {
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "githubUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "canonicalUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "descriptionZh": "为跨平台专业 UI/UX 构建提供设计知识的 AI 技能。",
+      "stars": 176961,
+      "forks": 18275,
+      "recentGrowth": 820,
+      "growthSource": "snapshot",
+      "language": "Python",
+      "topics": [
+        "ai-skills",
+        "antigravity",
+        "claude",
+        "claude-code",
+        "codex"
+      ],
+      "createdAt": "2025-11-30T11:36:31Z",
+      "updatedAt": "2026-12-31T09:27:31Z",
+      "pushedAt": "2026-12-29T04:06:52Z",
+      "sources": [
+        "github-search"
+      ],
+      "score": {
+        "snapshotGrowth": 16.4,
+        "freshness": 10,
+        "crossSource": 0,
+        "total": 76.4,
+        "signals": [
+          "快照实增 +820",
+          "新仓约 448 stars/day"
+        ]
+      },
+      "plainSummary": "",
+      "introduction": "",
+      "whyToday": "快照周期内新增 820 星，热度仍在上升。",
+      "audience": "",
+      "editorialTags": [
+        "ai-skills",
+        "antigravity"
+      ]
+    }
+  ]
+}
